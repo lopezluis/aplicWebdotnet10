@@ -1,0 +1,15 @@
+{
+  "version": 2,
+  "dgSpecHash": "5OzCijyaWso=",
+  "success": true,
+  "projectFilePath": "/home/llopez/Projects/aplicWebdotnet10/backend/Comercio.Api/Comercio.Api.csproj",
+  "expectedPackageFiles": [
+    "/home/llopez/.nuget/packages/microsoft.aspnetcore.openapi/10.0.16/microsoft.aspnetcore.openapi.10.0.16.nupkg.sha512",
+    "/home/llopez/.nuget/packages/microsoft.extensions.dependencyinjection.abstractions/11.0.0/microsoft.extensions.dependencyinjection.abstractions.11.0.0.nupkg.sha512",
+    "/home/llopez/.nuget/packages/microsoft.extensions.logging.abstractions/11.0.0/microsoft.extensions.logging.abstractions.11.0.0.nupkg.sha512",
+    "/home/llopez/.nuget/packages/microsoft.openapi/2.13.0/microsoft.openapi.2.13.0.nupkg.sha512",
+    "/home/llopez/.nuget/packages/npgsql/11.0.0/npgsql.11.0.0.nupkg.sha512",
+    "/home/llopez/.nuget/packages/system.diagnostics.diagnosticsource/11.0.0/system.diagnostics.diagnosticsource.11.0.0.nupkg.sha512"
+  ],
+  "logs": []
+}

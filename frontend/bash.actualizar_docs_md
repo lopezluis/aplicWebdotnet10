@@ -1,0 +1,42 @@
+#!/usr/bin/bash
+forzar_actualizar=$(/usr/bin/echo -en "")
+# forzar_actualizar=$(/usr/bin/echo -en "--eliminar-destino ")
+if [[ ! -h /home/llopez/Documentos/markdown/html/comercioLu2 ]]
+then /usr/bin/ln --verbose --symbolic /home/llopez/Projects/aplicWebdotnet10/documentos /home/llopez/Documentos/markdown/html/comercioLu2
+fi
+/home/llopez/Scripts/bash.md2html ${forzar_actualizar}/home/llopez/Documentos/markdown/html/comercioLu2/index.md Índice\ General
+/home/llopez/Scripts/bash.md2html ${forzar_actualizar}/home/llopez/Documentos/markdown/html/comercioLu2/empleo/index.md Índice\ de\ empleo\ del\ sistema
+if [[ ! -f /var/www/html/comercioLu2/empleo/scanQRcodeComercioLu.jpg ]]
+then /usr/bin/su root --command="/usr/bin/cp --verbose /home/llopez/Projects/aplicWebdotnet10/documentos/empleo/scanQRcodeComercioLu.jpg /var/www/html/comercioLu2/empleo/"
+fi
+/home/llopez/Scripts/bash.md2html ${forzar_actualizar}/home/llopez/Documentos/markdown/html/comercioLu2/empleo/errorHttp409.md Error\ HTTP\ 409
+if [[ ! -f /var/www/html/comercioLu2/empleo/errorHttp409_01.jpg ]]
+then /usr/bin/su root --command="/usr/bin/cp --verbose /home/llopez/Projects/aplicWebdotnet10/documentos/empleo/errorHttp409_01.jpg /var/www/html/comercioLu2/empleo/"
+fi
+/home/llopez/Scripts/bash.md2html ${forzar_actualizar}/home/llopez/Documentos/markdown/html/comercioLu2/desarrollo/index.md Índice\ desarrollo
+/home/llopez/Scripts/bash.md2html ${forzar_actualizar}/home/llopez/Documentos/markdown/html/comercioLu2/desarrollo/database.md Base\ de\ datos
+/home/llopez/Scripts/bash.md2html ${forzar_actualizar}/home/llopez/Documentos/markdown/html/comercioLu2/desarrollo/aplicacionWebNETcore10MercadoMaríaLuz.md Aplicación\ Web\ \.NET\ Core\ 10\.0\ \"Mercado María Luz\"
+/home/llopez/Scripts/bash.md2html ${forzar_actualizar}/home/llopez/Documentos/markdown/html/comercioLu2/desarrollo/backend.md Back\ End
+/home/llopez/Scripts/bash.md2html ${forzar_actualizar}/home/llopez/Documentos/markdown/html/comercioLu2/desarrollo/frontend.md Front\ End
+/home/llopez/Scripts/bash.md2html ${forzar_actualizar}/home/llopez/Documentos/markdown/html/comercioLu2/desarrollo/useHttpsRedirection.md UseHttpsRedirection
+/home/llopez/Scripts/bash.md2html ${forzar_actualizar}/home/llopez/Documentos/markdown/html/comercioLu2/desarrollo/fallaBaseDatos.md Falla\ Base\ de\ Datos
+/home/llopez/Scripts/bash.md2html ${forzar_actualizar}/home/llopez/Documentos/markdown/html/comercioLu2/desarrollo/facturacion.md Módulo\ de\ facturación
+/home/llopez/Scripts/bash.md2html ${forzar_actualizar}/home/llopez/Documentos/markdown/html/comercioLu2/desarrollo/agregadoDeVat_rateYvat_category.md Agregado\ VatRate\ y\ VatCategory\ al\ ABM\ de\ Producto
+/home/llopez/Scripts/bash.md2html ${forzar_actualizar}/home/llopez/Documentos/markdown/html/comercioLu2/desarrollo/quitadoObligatoriedadCampoCodigo.md Eliminación\ obligatoriedad\ ingreso\ Código
+/home/llopez/Scripts/bash.md2html ${forzar_actualizar}/home/llopez/Documentos/markdown/html/comercioLu2/desarrollo/listaToDo.md Lista\ de\ Quehaceres
+exit 0
+if [[ -h /home/llopez/Documentos/markdown/html/comercioLu2 ]]; then /usr/bin/echo -en "/home/llopez/Documentos/markdown/html/comercioLu2 existe y es un enlase simbólico.\n"; fi
+/usr/bin/find . -depth -type f | /usr/bin/grep -E "\.md$" | /usr/bin/sed 's|^\./||' | /usr/bin/sort
+index.md
+empleo/index.md
+empleo/errorHttp409.md
+desarrollo/index.md
+desarrollo/aplicacionWebNETcore10MercadoMaríaLuz.md
+desarrollo/backend.md
+desarrollo/database.md
+desarrollo/facturacion.md
+desarrollo/fallaBaseDatos.md
+desarrollo/useHttpsRedirection.md
+desarrollo/agregadoDeVat_rateYvat_category.md
+desarrollo/quitadoObligatoriedadCampoCodigo.md
+desarrollo/frontend.md
