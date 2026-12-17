@@ -42,4 +42,9 @@ public interface IProductRepository
         string? sortBy,
         string sortDirection,
         CancellationToken cancellationToken = default);
+
+    Task<Product?> GetByBarcodeAsync(
+        string barcode,
+        CancellationToken cancellationToken = default
+    );
 }

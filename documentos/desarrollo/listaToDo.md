@@ -10,10 +10,10 @@ Quehaceres de desarrollo realizados, en ejecución y pendientes:
 * Generación del módulo ABM de sale_items (no realizado, no es necesario).
 * Generación del módulo ABM de sale_payments (no realizado, no es necesario).
 * En el módulo ABM de Productos, el cuadro de texto "Código", no debe ser obligatorio. Si el usuario no lo ingresa, entonces de debe autogenerar. Quitar el asterisco "Código *", para que queda solo "Código".
+* Subir Proyecto a GIT.
 
 ## En ejecución
 
-* Subir Proyecto a GIT.
 * Geneción del módulo de facturación.
 
 ## Pendientes

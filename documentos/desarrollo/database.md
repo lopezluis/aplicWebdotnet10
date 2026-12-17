@@ -204,7 +204,7 @@ Mostrando la etiqueta de la categoría, es decir, joineando a la tabla public.ca
 
 ~~~sql
 SELECT p.id, p.category_id, p.code, p.barcode, p.name, p.description, p.unit, p.purchase_price, p.sale_price, p.stock, p.min_stock, p.active, p.created_at, c.id, c.name, c.description, c.active FROM public.products AS p INNER JOIN public.categories AS c ON p.category_id = c.id ORDER BY CONCAT(c.name, ' ', p.name);
-SELECT c.name AS "Categoría", p.name AS "Producto", p.unit AS "Unidad", p.sale_price AS "Precio" FROM public.products AS p INNER JOIN public.categories AS c ON p.category_id = c.id WHERE p.active = TRUE AND c.active = TRUE ORDER BY CONCAT(c.name, ' ', p.name);
+SELECT c.name AS "Categoría", p.name AS "Producto", p.barcode AS "Código de barras", p.unit AS "Unidad", p.sale_price AS "Precio" FROM public.products AS p INNER JOIN public.categories AS c ON p.category_id = c.id WHERE p.active = TRUE AND c.active = TRUE ORDER BY CONCAT(c.name, ' ', p.name);
 ~~~
 
 Que el usuario eliminó:
@@ -305,4 +305,49 @@ Quiero cambiar el nombre del campo "reference_id" de la tabla "public.stock_move
 
 ~~~sql
 ALTER TABLE public.stock_movements RENAME COLUMN reference_id TO purchase_id;
+~~~
+
+## Eliminar espacios en campo
+
+Test primero:
+
+~~~sql
+SELECT REPLACE(barcode, ' ', '') AS barcode FROM public.products;
+~~~
+
+Actualizar después:
+
+~~~sql
+UPDATE public.products SET barcode = REPLACE(barcode, ' ', '');
+~~~
+
+## Generales
+
+Quierys:
+
+~~~sql
+SELECT
+ c.name AS "Categoría",
+ p.code AS "Código", 
+ p.barcode AS "Código de barras", 
+ p.name AS "Nombre", 
+ p.description AS "Descripción", 
+ p.unit AS "Unidad", 
+ p.purchase_price AS "Precio de compra", 
+ p.sale_price AS "Precio de venta", 
+ p.min_stock AS "Existencia mínima", 
+ p.vat_rate AS "Tasa de IVA", 
+ p.vat_category AS "Categoría de IVA" 
+FROM
+ public.products AS p 
+INNER JOIN
+ public.categories AS c ON p.category_id = c.id 
+WHERE
+ p.active = TRUE AND
+ c.active = TRUE 
+ORDER BY
+ CONCAT(c.name, ' ', p.name);
+-- Creación de usuario para cobrar o facturar:
+INSERT INTO public.users (username, password_hash, full_name) VALUES ('caja@luislopez.com.ar', 'AQAAAAIAAYagAAAAEJNBfmN2jV+B3TEkeRftLwdhVxee/z87oHcKQhRXJ1CyLm+1bmSOoyNtHdiU12Z99A==', 'Luis');
+SELECT id AS "Identificador", username AS "Usuario", full_name AS "Nombre completo", created_at AS "Fecha creación" FROM public.users WHERE active = TRUE ORDER BY full_name;
 ~~~

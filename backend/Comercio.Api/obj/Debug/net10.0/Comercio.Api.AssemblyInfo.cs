@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Comercio.Api")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+0915688625fcfedba764217a9a2160a086b5b2e1")]
 [assembly: System.Reflection.AssemblyProductAttribute("Comercio.Api")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Comercio.Api")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

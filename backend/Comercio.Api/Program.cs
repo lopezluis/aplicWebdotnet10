@@ -2,6 +2,7 @@ using Comercio.Api.Data;
 using Comercio.Api.Repositories;
 using Comercio.Api.Services;
 using Npgsql;
+using Comercio.Api.Interfaces;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -41,14 +42,14 @@ builder.Services.AddSingleton<NpgsqlDataSource>
 builder.Services.AddSingleton<Database>();
 
 builder.Services.AddScoped<IProductRepository, ProductRepository>();
-
 builder.Services.AddScoped<IProductService, ProductService>();
-
 builder.Services.AddScoped<ICategoryRepository, CategoryRepository>();
-
 builder.Services.AddScoped<ICategoryService, CategoryService>();
-
 builder.Services.AddScoped<ISaleRepository, SaleRepository>();
+builder.Services.AddScoped<IUserRepository, UserRepository>();
+builder.Services.AddScoped<IAuthService, AuthService>();
+builder.Services.AddScoped<ICashSessionRepository, CashSessionRepository>();
+builder.Services.AddScoped<ICashSessionService, CashSessionService>();
 
 // ------------------------------------------------------------
 // Construcción de la aplicación

@@ -9,3 +9,4 @@ Respecto a esta URL, no es definitiva, cuando sea necesario comenzar a usar la a
 ## Atículos
 
 * [Error Http 409](errorHttp409.html "Error Http 409")
+* [Apertura de Caja](aperturaCaja.html "Apertura de Caja")

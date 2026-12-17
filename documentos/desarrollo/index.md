@@ -11,4 +11,7 @@ Documentación correspondiente al desarrollo des sistema administrador del "Merc
 * [Advertencia de dotnet UseHttpsRedirection](useHttpsRedirection.html "Advertencia de dotnet UseHttpsRedirection")
 * [Agregado VatRate y VatCategory](agregadoDeVat_rateYvat_category.html "Agregado VatRate y VatCategory")
 * [Eliminación de obligatoriedad del ingreso de "Código"](quitadoObligatoriedadCampoCodigo.html "Eliminación de obligatoriedad del ingreso de \"Código\"")
+* [Registro de Ventas](registroVentas.html "Registro de Ventas")
+* [GenHash](GenHash.html "GenHash")
+* [Procedimiento para abrir una caja](abritUnaCaja.html "Procedimiento para abrir una caja")
 * [Lista To Do](listaToDo.html "Lista To Do")

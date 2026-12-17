@@ -339,4 +339,26 @@ public sealed class ProductService : IProductService
             );
         }
     }
+
+    // --------------------------------------------------------
+    // Obtener un producto por su código de barras
+    // --------------------------------------------------------
+
+    public Task<Product?> GetByBarcodeAsync(
+        string barcode,
+        CancellationToken cancellationToken = default)
+    {
+        if (string.IsNullOrWhiteSpace(barcode))
+        {
+            throw new ArgumentException(
+                "El código de barras es obligatorio.",
+                nameof(barcode)
+            );
+        }
+
+        return _repository.GetByBarcodeAsync(
+            barcode.Trim(),
+            cancellationToken
+        );
+    }
 }

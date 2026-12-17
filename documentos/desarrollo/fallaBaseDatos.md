@@ -36,7 +36,7 @@ Pese a que la respuesta fue:
         CPU: 6ms
 ~~~
 
-Tuve que ejecutar el siguiente comando, como si PostgreSQL no estuviera iniciado:
+Vemos que dice en su estado de activación: "active (exited)", no está "", entonces debemos ejecutamos el siguiente comando, como si PostgreSQL no estuviera iniciado:
 
 ~~~bash
 /usr/bin/su root --command="systemctl start postgresql"

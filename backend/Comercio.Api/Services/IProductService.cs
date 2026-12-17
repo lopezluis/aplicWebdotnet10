@@ -34,4 +34,9 @@ public interface IProductService
     Task<PagedResult<Product>> SearchAsync(
         ProductSearchRequest request,
         CancellationToken cancellationToken = default);
+
+    Task<Product?> GetByBarcodeAsync(
+        string barcode,
+        CancellationToken cancellationToken = default
+    );
 }

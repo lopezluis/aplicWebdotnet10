@@ -627,4 +627,55 @@ public sealed class ProductRepository : IProductRepository
 
         return new string(code);
     }
+
+    // --------------------------------------------------------
+    // Obtener un producto activo por su código de barras
+    // --------------------------------------------------------
+
+    public async Task<Product?> GetByBarcodeAsync(
+        string barcode,
+        CancellationToken cancellationToken = default)
+    {
+        const string sql = """
+        SELECT
+        id,
+        category_id,
+        code,
+        barcode,
+        name,
+        description,
+        unit,
+        purchase_price,
+        sale_price,
+        stock,
+        min_stock,
+        active,
+        vat_rate,
+        vat_category
+        FROM products
+        WHERE barcode = @barcode
+        AND active = TRUE;
+        """;
+
+        await using var connection =
+        await _database.OpenConnectionAsync(cancellationToken);
+
+        await using var command =
+        new NpgsqlCommand(sql, connection);
+
+        command.Parameters.AddWithValue(
+            "barcode",
+            barcode
+        );
+
+        await using var reader =
+        await command.ExecuteReaderAsync(cancellationToken);
+
+        if (!await reader.ReadAsync(cancellationToken))
+        {
+            return null;
+        }
+
+        return MapProduct(reader);
+    }
 }

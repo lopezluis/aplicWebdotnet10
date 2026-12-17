@@ -13,6 +13,10 @@ fi
 if [[ ! -f /var/www/html/comercioLu2/empleo/errorHttp409_01.jpg ]]
 then /usr/bin/su root --command="/usr/bin/cp --verbose /home/llopez/Projects/aplicWebdotnet10/documentos/empleo/errorHttp409_01.jpg /var/www/html/comercioLu2/empleo/"
 fi
+/home/llopez/Scripts/bash.md2html ${forzar_actualizar}/home/llopez/Documentos/markdown/html/comercioLu2/empleo/aperturaCaja.md Apertura\ de\ Caja
+if [[ ! -f /var/www/html/comercioLu2/empleo/pos.png ]]
+then /usr/bin/su root --command="/usr/bin/cp --verbose /home/llopez/Projects/aplicWebdotnet10/documentos/empleo/pos.png /var/www/html/comercioLu2/empleo/"
+fi
 /home/llopez/Scripts/bash.md2html ${forzar_actualizar}/home/llopez/Documentos/markdown/html/comercioLu2/desarrollo/index.md Índice\ desarrollo
 /home/llopez/Scripts/bash.md2html ${forzar_actualizar}/home/llopez/Documentos/markdown/html/comercioLu2/desarrollo/database.md Base\ de\ datos
 /home/llopez/Scripts/bash.md2html ${forzar_actualizar}/home/llopez/Documentos/markdown/html/comercioLu2/desarrollo/aplicacionWebNETcore10MercadoMaríaLuz.md Aplicación\ Web\ \.NET\ Core\ 10\.0\ \"Mercado María Luz\"
@@ -23,13 +27,17 @@ fi
 /home/llopez/Scripts/bash.md2html ${forzar_actualizar}/home/llopez/Documentos/markdown/html/comercioLu2/desarrollo/facturacion.md Módulo\ de\ facturación
 /home/llopez/Scripts/bash.md2html ${forzar_actualizar}/home/llopez/Documentos/markdown/html/comercioLu2/desarrollo/agregadoDeVat_rateYvat_category.md Agregado\ VatRate\ y\ VatCategory\ al\ ABM\ de\ Producto
 /home/llopez/Scripts/bash.md2html ${forzar_actualizar}/home/llopez/Documentos/markdown/html/comercioLu2/desarrollo/quitadoObligatoriedadCampoCodigo.md Eliminación\ obligatoriedad\ ingreso\ Código
+/home/llopez/Scripts/bash.md2html ${forzar_actualizar}/home/llopez/Documentos/markdown/html/comercioLu2/desarrollo/registroVentas.md Registro\ de\ Ventas
+/home/llopez/Scripts/bash.md2html ${forzar_actualizar}/home/llopez/Documentos/markdown/html/comercioLu2/desarrollo/abritUnaCaja.md Procedimiento\ para\ abrir\ una\ caja
+/home/llopez/Scripts/bash.md2html ${forzar_actualizar}/home/llopez/Documentos/markdown/html/comercioLu2/desarrollo/GenHash.md GenHash
 /home/llopez/Scripts/bash.md2html ${forzar_actualizar}/home/llopez/Documentos/markdown/html/comercioLu2/desarrollo/listaToDo.md Lista\ de\ Quehaceres
 exit 0
 if [[ -h /home/llopez/Documentos/markdown/html/comercioLu2 ]]; then /usr/bin/echo -en "/home/llopez/Documentos/markdown/html/comercioLu2 existe y es un enlase simbólico.\n"; fi
-/usr/bin/find . -depth -type f | /usr/bin/grep -E "\.md$" | /usr/bin/sed 's|^\./||' | /usr/bin/sort
+/usr/bin/find . -depth -type f | /usr/bin/grep -E "\.md$" | /usr/bin/sed 's|^\./documentos/||' | /usr/bin/sort
 index.md
 empleo/index.md
 empleo/errorHttp409.md
+empleo/aperturaCaja.md
 desarrollo/index.md
 desarrollo/aplicacionWebNETcore10MercadoMaríaLuz.md
 desarrollo/backend.md
@@ -40,3 +48,6 @@ desarrollo/useHttpsRedirection.md
 desarrollo/agregadoDeVat_rateYvat_category.md
 desarrollo/quitadoObligatoriedadCampoCodigo.md
 desarrollo/frontend.md
+desarrollo/abritUnaCaja.md
+desarrollo/GenHash.md
+desarrollo/registroVentas.md

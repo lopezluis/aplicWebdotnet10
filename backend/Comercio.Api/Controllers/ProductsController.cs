@@ -71,6 +71,39 @@ public sealed class ProductsController : ControllerBase
     }
 
     // --------------------------------------------------------
+    // GET /api/products/barcode/{code}
+    // --------------------------------------------------------
+
+    [HttpGet("barcode/{code}")]
+    public async Task<ActionResult<Product>> GetByBarcode(
+        string code,
+        CancellationToken cancellationToken)
+    {
+        if (string.IsNullOrWhiteSpace(code))
+        {
+            return BadRequest(new
+            {
+                error = "El código de barras es obligatorio."
+            });
+        }
+
+        var product = await _service.GetByBarcodeAsync(
+            code,
+            cancellationToken
+        );
+
+        if (product is null)
+        {
+            return NotFound(new
+            {
+                error = "No se encontró un producto activo con ese código de barras."
+            });
+        }
+
+        return Ok(product);
+    }
+
+    // --------------------------------------------------------
     // POST /api/products
     // --------------------------------------------------------
 
