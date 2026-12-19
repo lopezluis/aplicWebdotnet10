@@ -21,8 +21,6 @@ public sealed class SaleCreateRequest
     [StringLength(200)]
     public string? CustomerAddress { get; set; }
 
-    public long? CashSessionId { get; set; }
-
     public List<SaleItemRequest> Items { get; set; } = [];
 
     public List<SalePaymentRequest> Payments { get; set; } = [];

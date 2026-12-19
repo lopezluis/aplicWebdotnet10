@@ -8,8 +8,8 @@
 
     <title>Mercado María Luz - Punto de venta</title>
 
-    <link rel="stylesheet" href="css/site.css">
-    <link rel="stylesheet" href="css/pos.css">
+    <link rel="stylesheet" href="https://www.luislopez.com.ar/comercioLu2/css/site.css">
+    <link rel="stylesheet" href="https://www.luislopez.com.ar/comercioLu2/css/pos.css">
 
     <script>
         window.COMERCIO_API_BASE =
@@ -18,7 +18,7 @@
                 : `${window.location.origin}/api`;
     </script>
 
-    <script src="js/pos.js" defer></script>
+    <script src="https://www.luislopez.com.ar/comercioLu2/js/pos.js" defer></script>
 </head>
 
 <body>
@@ -259,17 +259,247 @@
             <section
                 id="posWorkspace"
                 class="products-panel pos-workspace"
-                hidden>
+                hidden><!-- TODO ver si dejar las class="products-panel pos-workspace" o quitarlas e incorporar  -->
 
                 <h3>Operaciones de venta</h3>
 
-                <p>
-                    La sesión de caja está abierta.
-                </p>
+                <!-- Detalle de productos -->
 
-                <p>
-                    El punto de venta se implementará en esta sección.
-                </p>
+                <section style="min-width: 0;">
+
+                    <div style="padding: 18px; border: 1px solid #ddd; border-radius: 8px; background: #fff;">
+
+                        <h2 style="margin: 0 0 16px 0;">Nueva venta</h2>
+
+                        <form id="productSearchForm">
+
+                            <label for="productBarcode" style="display: block; margin-bottom: 6px; font-weight: 600;">
+                                Código de barras o código de producto
+                            </label>
+
+                            <div style="display: flex; gap: 8px;">
+
+                                <input
+                                    type="text"
+                                    id="productBarcode"
+                                    name="barcode"
+                                    placeholder="Escaneá o ingresá el código del producto"
+                                    autocomplete="off"
+                                    autofocus
+                                    required
+                                    style="flex: 1; min-width: 0; padding: 12px; border: 1px solid #ccc; border-radius: 5px;">
+
+                                <button
+                                    type="submit"
+                                    id="addProductButton"
+                                    style="padding: 10px 18px; border: 0; border-radius: 5px; cursor: pointer;">
+                                    Agregar
+                                </button>
+
+                            </div>
+
+                        </form>
+
+                        <p
+                            id="productSearchMessage"
+                            role="status"
+                            aria-live="polite"
+                            style="min-height: 20px; margin: 10px 0 0 0; font-size: 0.9rem;">
+                        </p>
+
+                    </div>
+
+                    <!-- Tabla de productos -->
+
+                    <div style="margin-top: 16px; padding: 18px; border: 1px solid #ddd; border-radius: 8px; background: #fff; overflow-x: auto;">
+
+                        <h3 style="margin: 0 0 16px 0;">Productos de la venta</h3>
+
+                        <table style="width: 100%; border-collapse: collapse;">
+
+                            <thead>
+
+                                <tr style="border-bottom: 2px solid #ddd; text-align: left;">
+
+                                    <th style="padding: 10px 6px;">Producto</th>
+
+                                    <th style="padding: 10px 6px;">Precio</th>
+
+                                    <th style="padding: 10px 6px;">Cantidad</th>
+
+                                    <th style="padding: 10px 6px; text-align: right;">Importe</th>
+
+                                    <th style="padding: 10px 6px;"></th>
+
+                                </tr>
+
+                            </thead>
+
+                            <tbody id="saleItemsBody">
+
+                                <tr id="emptySaleMessage">
+
+                                    <td colspan="5" style="padding: 28px 10px; text-align: center; color: #777;">
+                                        Todavía no se agregaron productos.
+                                    </td>
+
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                    <!-- Cliente -->
+
+                    <div style="margin-top: 16px; padding: 18px; border: 1px solid #ddd; border-radius: 8px; background: #fff;">
+
+                        <h3 style="margin: 0 0 12px 0;">Cliente</h3>
+
+                        <label for="saleCustomer" style="display: block; margin-bottom: 6px;">
+                            Cliente de la venta
+                        </label>
+
+                        <select
+                            id="saleCustomer"
+                            name="customerId"
+                            style="width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 5px;">
+
+                            <option value="">Consumidor final</option>
+
+                        </select>
+
+                    </div>
+
+                </section>
+
+                <!-- Resumen y pagos -->
+
+                <aside style="padding: 18px; border: 1px solid #ddd; border-radius: 8px; background: #fff;">
+
+                    <h3 style="margin: 0 0 16px 0;">Resumen de venta</h3>
+
+                    <div style="display: flex; justify-content: space-between; gap: 10px; margin-bottom: 12px;">
+
+                        <span>Subtotal</span>
+
+                        <strong id="saleSubtotal">$ 0,00</strong>
+
+                    </div>
+
+                    <div style="display: flex; justify-content: space-between; gap: 10px; margin-bottom: 12px;">
+
+                        <span>Descuentos</span>
+
+                        <strong id="saleDiscount">$ 0,00</strong>
+
+                    </div>
+
+                    <div style="display: flex; justify-content: space-between; gap: 10px; margin-bottom: 12px;">
+
+                        <span>IVA</span>
+
+                        <strong id="saleVat">$ 0,00</strong>
+
+                    </div>
+
+                    <hr style="border: 0; border-top: 1px solid #ddd; margin: 16px 0;">
+
+                    <div style="display: flex; justify-content: space-between; gap: 10px; align-items: center; margin-bottom: 20px;">
+
+                        <strong style="font-size: 1.1rem;">TOTAL</strong>
+
+                        <strong id="saleTotal" style="font-size: 1.4rem;">
+                            $ 0,00
+                        </strong>
+
+                    </div>
+
+                    <!-- Medios de pago -->
+
+                    <h3 style="margin: 0 0 14px 0;">Medios de pago</h3>
+
+                    <div id="salePayments">
+
+                        <div class="sale-payment" style="display: grid; grid-template-columns: minmax(0, 1fr) minmax(90px, 120px); gap: 8px; margin-bottom: 10px;">
+
+                            <select
+                                name="paymentMethod"
+                                aria-label="Medio de pago"
+                                style="min-width: 0; padding: 9px; border: 1px solid #ccc; border-radius: 5px;">
+
+                                <option value="CASH">Efectivo</option>
+
+                                <option value="DEBIT_CARD">Tarjeta de débito</option>
+
+                                <option value="CREDIT_CARD">Tarjeta de crédito</option>
+
+                                <option value="TRANSFER">Transferencia</option>
+
+                                <option value="OTHER">Otro</option>
+
+                            </select>
+
+                            <input
+                                type="number"
+                                name="paymentAmount"
+                                aria-label="Importe del pago"
+                                min="0"
+                                step="0.01"
+                                placeholder="Importe"
+                                style="width: 100%; min-width: 0; padding: 9px; border: 1px solid #ccc; border-radius: 5px;">
+
+                        </div>
+
+                    </div>
+
+                    <button
+                        type="button"
+                        id="addPaymentButton"
+                        style="width: 100%; padding: 9px; margin-bottom: 16px; border: 1px solid #ccc; border-radius: 5px; cursor: pointer;">
+                        Agregar otro medio de pago
+                    </button>
+
+                    <div style="display: flex; justify-content: space-between; gap: 10px; margin-bottom: 8px;">
+
+                        <span>Importe pagado</span>
+
+                        <strong id="salePaidAmount">$ 0,00</strong>
+
+                    </div>
+
+                    <div style="display: flex; justify-content: space-between; gap: 10px; margin-bottom: 16px;">
+
+                        <span>Pendiente</span>
+
+                        <strong id="salePendingAmount">$ 0,00</strong>
+
+                    </div>
+
+                    <p
+                        id="salePaymentMessage"
+                        role="status"
+                        aria-live="polite"
+                        style="min-height: 20px; font-size: 0.9rem;">
+                    </p>
+
+                    <button
+                        type="button"
+                        id="confirmSaleButton"
+                        disabled
+                        style="width: 100%; padding: 13px; border: 0; border-radius: 5px; cursor: pointer; font-weight: 600;">
+                        Confirmar venta
+                    </button>
+
+                    <button
+                        type="button"
+                        id="cancelSaleButton"
+                        style="width: 100%; padding: 11px; margin-top: 10px; border: 1px solid #ccc; border-radius: 5px; cursor: pointer;">
+                        Cancelar venta
+                    </button>
+
+                </aside>
 
             </section>
 

@@ -19,6 +19,7 @@ public sealed class SaleRepository : ISaleRepository
     public async Task<long> CreateAsync(
         SaleCreateRequest request,
         long userId,
+        long cashSessionId,
         short saleType,
         short pointOfSale,
         CancellationToken cancellationToken = default)
@@ -34,6 +35,13 @@ public sealed class SaleRepository : ISaleRepository
         {
             throw new ArgumentException(
                 "El usuario no es válido."
+            );
+        }
+
+        if (cashSessionId <= 0)
+        {
+            throw new ArgumentException(
+                "El identificador de la sesión de caja no es válido."
             );
         }
 
@@ -138,27 +146,130 @@ public sealed class SaleRepository : ISaleRepository
 
         decimal total = items.Sum(x => x.Total);
 
-        // 3. Comprobar los pagos.
+        // 3. Validar y calcular los pagos.
 
-        decimal paymentTotal = 0m;
+        if (request.Payments.Count == 0)
+        {
+            throw new ArgumentException(
+                "La venta debe contener al menos un pago."
+            );
+        }
+
+        var validPaymentMethods = new HashSet<string>
+        {
+            "CASH",
+            "DEBIT_CARD",
+            "CREDIT_CARD",
+            "TRANSFER",
+            "OTHER"
+        };
+
+        decimal nonCashTotal = 0m;
+        decimal cashReceivedTotal = 0m;
 
         foreach (var payment in request.Payments)
         {
-            if (payment.Amount <= 0 ||
-                payment.Amount != SaleCalculator.RoundMoney(payment.Amount))
+            if (!validPaymentMethods.Contains(payment.PaymentMethod))
             {
                 throw new ArgumentException(
-                    "El importe de cada pago debe ser positivo y tener dos decimales."
+                    $"El medio de pago {payment.PaymentMethod} no es válido."
                 );
             }
 
-            paymentTotal += payment.Amount;
+            if (payment.ReceivedAmount <= 0 ||
+                payment.ReceivedAmount !=
+                SaleCalculator.RoundMoney(payment.ReceivedAmount))
+            {
+                throw new ArgumentException(
+                    "El importe recibido debe ser positivo y tener dos decimales."
+                );
+            }
+
+            if (payment.PaymentMethod == "CASH")
+            {
+                cashReceivedTotal += payment.ReceivedAmount;
+            }
+            else
+            {
+                nonCashTotal += payment.ReceivedAmount;
+            }
         }
 
-        if (paymentTotal > total)
+        if (nonCashTotal > total)
         {
             throw new InvalidOperationException(
-                "El importe de los pagos supera el total de la venta."
+                "Los pagos que no son en efectivo superan el total de la venta."
+            );
+        }
+
+        decimal remainingAmount = total - nonCashTotal;
+
+        if (cashReceivedTotal < remainingAmount)
+        {
+            throw new InvalidOperationException(
+                "El importe recibido no alcanza para cubrir la venta."
+            );
+        }
+
+        // El efectivo se aplica solamente hasta cubrir el importe pendiente.
+
+        decimal changeAmount = cashReceivedTotal - remainingAmount;
+
+        var calculatedPayments = new List<(
+            string PaymentMethod,
+            decimal Amount,
+            decimal ReceivedAmount,
+            string? Reference
+        )>();
+
+        // Primero se registran los medios que no son efectivo.
+
+        foreach (var payment in request.Payments)
+        {
+            if (payment.PaymentMethod != "CASH")
+            {
+                calculatedPayments.Add((
+                    payment.PaymentMethod,
+                    payment.ReceivedAmount,
+                    payment.ReceivedAmount,
+                    payment.Reference
+                ));
+            }
+        }
+
+        // Después se distribuye el efectivo entre las entregas recibidas.
+
+        decimal cashRemaining = remainingAmount;
+
+        foreach (var payment in request.Payments)
+        {
+            if (payment.PaymentMethod != "CASH")
+            {
+                continue;
+            }
+
+            decimal appliedAmount = Math.Min(
+                payment.ReceivedAmount,
+                cashRemaining
+            );
+
+            if (appliedAmount > 0)
+            {
+                calculatedPayments.Add((
+                    payment.PaymentMethod,
+                    appliedAmount,
+                    payment.ReceivedAmount,
+                    payment.Reference
+                ));
+
+                cashRemaining -= appliedAmount;
+            }
+        }
+
+        if (cashRemaining != 0)
+        {
+            throw new InvalidOperationException(
+                "No fue posible distribuir correctamente los pagos."
             );
         }
 
@@ -183,7 +294,8 @@ public sealed class SaleRepository : ISaleRepository
             discount_total,
             vat_total,
             other_taxes,
-            total
+            total,
+            change_amount
         )
         VALUES
         (
@@ -203,7 +315,8 @@ public sealed class SaleRepository : ISaleRepository
             @discountTotal,
             @vatTotal,
             @otherTaxes,
-            @total
+            @total,
+            @changeAmount
         )
         RETURNING id;
         """;
@@ -223,10 +336,10 @@ public sealed class SaleRepository : ISaleRepository
 
             command.Parameters.AddWithValue("userId", userId);
 
-            command.Parameters.Add(
+            command.Parameters.AddWithValue(
                 "cashSessionId",
-                NpgsqlDbType.Bigint
-            ).Value = (object?)request.CashSessionId ?? DBNull.Value;
+                cashSessionId
+            );
 
             command.Parameters.AddWithValue(
                 "customerName",
@@ -269,6 +382,11 @@ public sealed class SaleRepository : ISaleRepository
             command.Parameters.AddWithValue("otherTaxes", otherTaxes);
 
             command.Parameters.AddWithValue("total", total);
+
+            command.Parameters.AddWithValue(
+                "changeAmount",
+                changeAmount
+            );
 
             saleId = Convert.ToInt64(
                 await command.ExecuteScalarAsync(cancellationToken)
@@ -418,7 +536,7 @@ public sealed class SaleRepository : ISaleRepository
 
         // 6. Registrar los pagos.
 
-        foreach (var payment in request.Payments)
+        foreach (var payment in calculatedPayments)
         {
             const string paymentSql = """
             INSERT INTO sale_payments
@@ -426,6 +544,7 @@ public sealed class SaleRepository : ISaleRepository
                 sale_id,
              payment_method,
              amount,
+             received_amount,
              cash_session_id,
              reference,
              user_id
@@ -435,6 +554,7 @@ public sealed class SaleRepository : ISaleRepository
                 @saleId,
              @paymentMethod,
              @amount,
+             @receivedAmount,
              @cashSessionId,
              @reference,
              @userId
@@ -455,12 +575,20 @@ public sealed class SaleRepository : ISaleRepository
                 payment.PaymentMethod
             );
 
-            command.Parameters.AddWithValue("amount", payment.Amount);
+            command.Parameters.AddWithValue(
+                "amount",
+                payment.Amount
+            );
 
-            command.Parameters.Add(
+            command.Parameters.AddWithValue(
+                "receivedAmount",
+                payment.ReceivedAmount
+            );
+
+            command.Parameters.AddWithValue(
                 "cashSessionId",
-                NpgsqlDbType.Bigint
-            ).Value = (object?)request.CashSessionId ?? DBNull.Value;
+                cashSessionId
+            );
 
             command.Parameters.Add(
                 "reference",

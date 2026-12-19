@@ -225,52 +225,52 @@ COMMIT;
 
 | categoría          | código | código de barras | name                                                 | description                                                          |
 |--------------------|--------|------------------|------------------------------------------------------|----------------------------------------------------------------------|
-| Infusiones         | KRM482 | 7 793704 000881  | Yerba Mate Playadito Suave 500 g                     | Yerba mate elaborada con palo y bajo contenido de polvo, sin TACC    |
-| Infusiones         | QLP915 | 7 793704 000928  | Yerba Mate Playadito Suave 1 kg                      | Paquete familiar de yerba mate con palo de molienda gruesa, sin TACC |
-| Pastas secas       | VNT304 | 7 790070 336309  | Fideos Matarazzo Spaghetti N° 3 500 g                | Pasta seca larga de sémola de trigo candeal para hervir              |
-| Pastas secas       | BXZ741 | 7 790070 320032  | Fideos Matarazzo Municiones 500 g                    | Pasta seca chica ideal para sopas y guisos cotidianos                |
-| Pastas secas       | DGH629 | 7 790070 336026  | Fideos Lucchetti Tirabuzón 500 g                     | Pasta seca corta en espiral que retiene bien salsas livianas         |
-| Aceites            | MFR850 | 7 790272 001005  | Aceite de Girasol Natura 900 ml                      | Aceite vegetal refinado en botella PET, libre de gluten              |
-| Aceites            | TJP193 | 7 790060 234868  | Aceite Mezcla Cocinero 900 ml                        | Aceite comestible mezcla para cocción diaria y frituras              |
-| Condimentos        | WSC567 | 7 790072 001014  | Sal Fina Celusal Paquete 500 g                       | Sal fina corrediza yodada para mesa y cocina, sin TACC               |
-| Conservas          | HNY218 | 7 790580 221904  | Puré de Tomate Arcor 520 g                           | Puré de tomate en envase tetra para salsas y tucos, sin TACC         |
-| Lácteos y untables | ZPL640 | 7 790742 625304  | Dulce de Leche Clásico La Serenísima 400 g           | Dulce de leche tradicional en pote plástico, sin TACC                |
-| Lácteos y untables | RKD809 | 7 790742 661333  | Alimento Lácteo Bebible Cookies La Serenísima 900 ml | Bebida láctea fortificada con calcio y vitaminas A y D, sin TACC     |
-| Bebidas            | GTV376 | 7 790895 000430  | Gaseosa Coca-Cola Sabor Original 1,5 L               | Bebida sin alcohol gasificada sabor cola en botella descartable      |
-| Endulzantes        | CJM412 | 7 792540 260138  | Azúcar Clásica Ledesma 1 kg                          | Azúcar común tipo A de caña en paquete de papel, sin TACC            |
-| Arroz y legumbres  | PQX735 | 7 790070 431417  | Arroz Parboil Gallo Oro 1 kg                         | Arroz de grano largo parboil en bolsa que no se pasa ni se pega      |
-| Harinas            | LBV284 | 7 792180 004871  | Harina de Trigo Pureza 0000 1 kg                     | Harina ultra refinada para masas finas, tartas y repostería          |
-| Harinas            | NTR609 | 7 790580 138721  | Polenta Instantánea Presto Pronta 730 g              | Harina de maíz precocida de cocción rápida, sin TACC                 |
-| Galletitas         | YFK951 | 7 790040 932609  | Galletitas Merengadas Tripack 279 g                  | Pack de tres paquetes de galletitas dulces rellenas con malvavisco   |
-| Galletitas         | SLD318 | 7 790040 003569  | Galletitas Rex 75 g                                  | Galletitas saladas crocantes tipo snack en paquete individual        |
-| Lácteos y untables | MWH846 | 7 790580 509606  | Mermelada de Frutilla Arcor 454 g                    | Mermelada tradicional en frasco de vidrio, libre de gluten           |
-| Lácteos y untables | XPC172 | 7 790580 509507  | Mermelada de Durazno Arcor 454 g                     | Mermelada dulce de durazno en frasco para desayuno y merienda        |
-| Lácteos y untables | FVN523 | 7 790580 132248  | Mermelada de Ciruela Light Arcor 390 g               | Mermelada reducida en calorías en frasco de vidrio                   |
-| Aderezos           | JKR694 | 7 794000 006072  | Mayonesa Clásica Hellmann's 475 g                    | Aderezo cremoso en envase doypack, sin TACC                          |
+| Infusiones         | KRM482 | 7793704000881    | Yerba Mate Playadito Suave 500 g                     | Yerba mate elaborada con palo y bajo contenido de polvo, sin TACC    |
+| Infusiones         | QLP915 | 7793704000928    | Yerba Mate Playadito Suave 1 kg                      | Paquete familiar de yerba mate con palo de molienda gruesa, sin TACC |
+| Pastas secas       | VNT304 | 7790070336309    | Fideos Matarazzo Spaghetti N° 3 500 g                | Pasta seca larga de sémola de trigo candeal para hervir              |
+| Pastas secas       | BXZ741 | 7790070320032    | Fideos Matarazzo Municiones 500 g                    | Pasta seca chica ideal para sopas y guisos cotidianos                |
+| Pastas secas       | DGH629 | 7790070336026    | Fideos Lucchetti Tirabuzón 500 g                     | Pasta seca corta en espiral que retiene bien salsas livianas         |
+| Aceites            | MFR850 | 7790272001005    | Aceite de Girasol Natura 900 ml                      | Aceite vegetal refinado en botella PET, libre de gluten              |
+| Aceites            | TJP193 | 7790060234868    | Aceite Mezcla Cocinero 900 ml                        | Aceite comestible mezcla para cocción diaria y frituras              |
+| Condimentos        | WSC567 | 7790072001014    | Sal Fina Celusal Paquete 500 g                       | Sal fina corrediza yodada para mesa y cocina, sin TACC               |
+| Conservas          | HNY218 | 7790580221904    | Puré de Tomate Arcor 520 g                           | Puré de tomate en envase tetra para salsas y tucos, sin TACC         |
+| Lácteos y untables | ZPL640 | 7790742625304    | Dulce de Leche Clásico La Serenísima 400 g           | Dulce de leche tradicional en pote plástico, sin TACC                |
+| Lácteos y untables | RKD809 | 7790742661333    | Alimento Lácteo Bebible Cookies La Serenísima 900 ml | Bebida láctea fortificada con calcio y vitaminas A y D, sin TACC     |
+| Bebidas            | GTV376 | 7790895000430    | Gaseosa Coca-Cola Sabor Original 1,5 L               | Bebida sin alcohol gasificada sabor cola en botella descartable      |
+| Endulzantes        | CJM412 | 7792540260138    | Azúcar Clásica Ledesma 1 kg                          | Azúcar común tipo A de caña en paquete de papel, sin TACC            |
+| Arroz y legumbres  | PQX735 | 7790070431417    | Arroz Parboil Gallo Oro 1 kg                         | Arroz de grano largo parboil en bolsa que no se pasa ni se pega      |
+| Harinas            | LBV284 | 7792180004871    | Harina de Trigo Pureza 0000 1 kg                     | Harina ultra refinada para masas finas, tartas y repostería          |
+| Harinas            | NTR609 | 7790580138721    | Polenta Instantánea Presto Pronta 730 g              | Harina de maíz precocida de cocción rápida, sin TACC                 |
+| Galletitas         | YFK951 | 7790040932609    | Galletitas Merengadas Tripack 279 g                  | Pack de tres paquetes de galletitas dulces rellenas con malvavisco   |
+| Galletitas         | SLD318 | 7790040003569    | Galletitas Rex 75 g                                  | Galletitas saladas crocantes tipo snack en paquete individual        |
+| Lácteos y untables | MWH846 | 7790580509606    | Mermelada de Frutilla Arcor 454 g                    | Mermelada tradicional en frasco de vidrio, libre de gluten           |
+| Lácteos y untables | XPC172 | 7790580509507    | Mermelada de Durazno Arcor 454 g                     | Mermelada dulce de durazno en frasco para desayuno y merienda        |
+| Lácteos y untables | FVN523 | 7790580132248    | Mermelada de Ciruela Light Arcor 390 g               | Mermelada reducida en calorías en frasco de vidrio                   |
+| Aderezos           | JKR694 | 7794000006072    | Mayonesa Clásica Hellmann's 475 g                    | Aderezo cremoso en envase doypack, sin TACC                          |
 
 ~~~sql
-BEGIN;INSERT INTO public.products (category_id, code, barcode, name, description) VALUES ((SELECT public.categories.id FROM public.categories WHERE public.categories.name = 'Infusiones'), 'KRM482', '7 793704 000881', 'Yerba Mate Playadito Suave 500 g', 'Yerba mate elaborada con palo y bajo contenido de polvo, sin TACC');COMMIT;
-BEGIN;INSERT INTO public.products (category_id, code, barcode, name, description) VALUES ((SELECT public.categories.id FROM public.categories WHERE public.categories.name = 'Infusiones'), 'QLP915', '7 793704 000928', 'Yerba Mate Playadito Suave 1 kg', 'Paquete familiar de yerba mate con palo de molienda gruesa, sin TACC');COMMIT;
-BEGIN;INSERT INTO public.products (category_id, code, barcode, name, description) VALUES ((SELECT public.categories.id FROM public.categories WHERE public.categories.name = 'Pastas secas'), 'VNT304', '7 790070 336309', 'Fideos Matarazzo Spaghetti N° 3 500 g', 'Pasta seca larga de sémola de trigo candeal para hervir');COMMIT;
-BEGIN;INSERT INTO public.products (category_id, code, barcode, name, description) VALUES ((SELECT public.categories.id FROM public.categories WHERE public.categories.name = 'Pastas secas'), 'BXZ741', '7 790070 320032', 'Fideos Matarazzo Municiones 500 g', 'Pasta seca chica ideal para sopas y guisos cotidianos');COMMIT;
-BEGIN;INSERT INTO public.products (category_id, code, barcode, name, description) VALUES ((SELECT public.categories.id FROM public.categories WHERE public.categories.name = 'Pastas secas'), 'DGH629', '7 790070 336026', 'Fideos Lucchetti Tirabuzón 500 g', 'Pasta seca corta en espiral que retiene bien salsas livianas');COMMIT;
-BEGIN;INSERT INTO public.products (category_id, code, barcode, name, description) VALUES ((SELECT public.categories.id FROM public.categories WHERE public.categories.name = 'Aceites'), 'MFR850', '7 790272 001005', 'Aceite de Girasol Natura 900 ml', 'Aceite vegetal refinado en botella PET, libre de gluten');COMMIT;
-BEGIN;INSERT INTO public.products (category_id, code, barcode, name, description) VALUES ((SELECT public.categories.id FROM public.categories WHERE public.categories.name = 'Aceites'), 'TJP193', '7 790060 234868', 'Aceite Mezcla Cocinero 900 ml', 'Aceite comestible mezcla para cocción diaria y frituras');COMMIT;
-BEGIN;INSERT INTO public.products (category_id, code, barcode, name, description) VALUES ((SELECT public.categories.id FROM public.categories WHERE public.categories.name = 'Condimentos'), 'WSC567', '7 790072 001014', 'Sal Fina Celusal Paquete 500 g', 'Sal fina corrediza yodada para mesa y cocina, sin TACC');COMMIT;
-BEGIN;INSERT INTO public.products (category_id, code, barcode, name, description) VALUES ((SELECT public.categories.id FROM public.categories WHERE public.categories.name = 'Conservas'), 'HNY218', '7 790580 221904', 'Puré de Tomate Arcor 520 g', 'Puré de tomate en envase tetra para salsas y tucos, sin TACC');COMMIT;
-BEGIN;INSERT INTO public.products (category_id, code, barcode, name, description) VALUES ((SELECT public.categories.id FROM public.categories WHERE public.categories.name = 'Lácteos y untables'), 'ZPL640', '7 790742 625304', 'Dulce de Leche Clásico La Serenísima 400 g', 'Dulce de leche tradicional en pote plástico, sin TACC');COMMIT;
-BEGIN;INSERT INTO public.products (category_id, code, barcode, name, description) VALUES ((SELECT public.categories.id FROM public.categories WHERE public.categories.name = 'Lácteos y untables'), 'RKD809', '7 790742 661333', 'Alimento Lácteo Bebible Cookies La Serenísima 900 ml', 'Bebida láctea fortificada con calcio y vitaminas A y D, sin TACC');COMMIT;
-BEGIN;INSERT INTO public.products (category_id, code, barcode, name, description) VALUES ((SELECT public.categories.id FROM public.categories WHERE public.categories.name = 'Bebidas'), 'GTV376', '7 790895 000430', 'Gaseosa Coca-Cola Sabor Original 1,5 L', 'Bebida sin alcohol gasificada sabor cola en botella descartable');COMMIT;
-BEGIN;INSERT INTO public.products (category_id, code, barcode, name, description) VALUES ((SELECT public.categories.id FROM public.categories WHERE public.categories.name = 'Endulzantes'), 'CJM412', '7 792540 260138', 'Azúcar Clásica Ledesma 1 kg', 'Azúcar común tipo A de caña en paquete de papel, sin TACC');COMMIT;
-BEGIN;INSERT INTO public.products (category_id, code, barcode, name, description) VALUES ((SELECT public.categories.id FROM public.categories WHERE public.categories.name = 'Arroz y legumbres'), 'PQX735', '7 790070 431417', 'Arroz Parboil Gallo Oro 1 kg', 'Arroz de grano largo parboil en bolsa que no se pasa ni se pega');COMMIT;
-BEGIN;INSERT INTO public.products (category_id, code, barcode, name, description) VALUES ((SELECT public.categories.id FROM public.categories WHERE public.categories.name = 'Harinas'), 'LBV284', '7 792180 004871', 'Harina de Trigo Pureza 0000 1 kg', 'Harina ultra refinada para masas finas, tartas y repostería');COMMIT;
-BEGIN;INSERT INTO public.products (category_id, code, barcode, name, description) VALUES ((SELECT public.categories.id FROM public.categories WHERE public.categories.name = 'Harinas'), 'NTR609', '7 790580 138721', 'Polenta Instantánea Presto Pronta 730 g', 'Harina de maíz precocida de cocción rápida, sin TACC');COMMIT;
-BEGIN;INSERT INTO public.products (category_id, code, barcode, name, description) VALUES ((SELECT public.categories.id FROM public.categories WHERE public.categories.name = 'Galletitas'), 'YFK951', '7 790040 932609', 'Galletitas Merengadas Tripack 279 g', 'Pack de tres paquetes de galletitas dulces rellenas con malvavisco');COMMIT;
-BEGIN;INSERT INTO public.products (category_id, code, barcode, name, description) VALUES ((SELECT public.categories.id FROM public.categories WHERE public.categories.name = 'Galletitas'), 'SLD318', '7 790040 003569', 'Galletitas Rex 75 g', 'Galletitas saladas crocantes tipo snack en paquete individual');COMMIT;
-BEGIN;INSERT INTO public.products (category_id, code, barcode, name, description) VALUES ((SELECT public.categories.id FROM public.categories WHERE public.categories.name = 'Lácteos y untables'), 'MWH846', '7 790580 509606', 'Mermelada de Frutilla Arcor 454 g', 'Mermelada tradicional en frasco de vidrio, libre de gluten');COMMIT;
-BEGIN;INSERT INTO public.products (category_id, code, barcode, name, description) VALUES ((SELECT public.categories.id FROM public.categories WHERE public.categories.name = 'Lácteos y untables'), 'XPC172', '7 790580 509507', 'Mermelada de Durazno Arcor 454 g', 'Mermelada dulce de durazno en frasco para desayuno y merienda');COMMIT;
-BEGIN;INSERT INTO public.products (category_id, code, barcode, name, description) VALUES ((SELECT public.categories.id FROM public.categories WHERE public.categories.name = 'Lácteos y untables'), 'FVN523', '7 790580 132248', 'Mermelada de Ciruela Light Arcor 390 g', 'Mermelada reducida en calorías en frasco de vidrio');COMMIT;
-BEGIN;INSERT INTO public.products (category_id, code, barcode, name, description) VALUES ((SELECT public.categories.id FROM public.categories WHERE public.categories.name = 'Aderezos'), 'JKR694', '7 794000 006072', 'Mayonesa Clásica Hellmann''s 475 g', 'Aderezo cremoso en envase doypack, sin TACC');COMMIT;
+BEGIN;INSERT INTO public.products (category_id, code, barcode, name, description) VALUES ((SELECT public.categories.id FROM public.categories WHERE public.categories.name = 'Infusiones'), 'KRM482', '7793704000881', 'Yerba Mate Playadito Suave 500 g', 'Yerba mate elaborada con palo y bajo contenido de polvo, sin TACC');COMMIT;
+BEGIN;INSERT INTO public.products (category_id, code, barcode, name, description) VALUES ((SELECT public.categories.id FROM public.categories WHERE public.categories.name = 'Infusiones'), 'QLP915', '7793704000928', 'Yerba Mate Playadito Suave 1 kg', 'Paquete familiar de yerba mate con palo de molienda gruesa, sin TACC');COMMIT;
+BEGIN;INSERT INTO public.products (category_id, code, barcode, name, description) VALUES ((SELECT public.categories.id FROM public.categories WHERE public.categories.name = 'Pastas secas'), 'VNT304', '7790070336309', 'Fideos Matarazzo Spaghetti N° 3 500 g', 'Pasta seca larga de sémola de trigo candeal para hervir');COMMIT;
+BEGIN;INSERT INTO public.products (category_id, code, barcode, name, description) VALUES ((SELECT public.categories.id FROM public.categories WHERE public.categories.name = 'Pastas secas'), 'BXZ741', '7790070320032', 'Fideos Matarazzo Municiones 500 g', 'Pasta seca chica ideal para sopas y guisos cotidianos');COMMIT;
+BEGIN;INSERT INTO public.products (category_id, code, barcode, name, description) VALUES ((SELECT public.categories.id FROM public.categories WHERE public.categories.name = 'Pastas secas'), 'DGH629', '7790070336026', 'Fideos Lucchetti Tirabuzón 500 g', 'Pasta seca corta en espiral que retiene bien salsas livianas');COMMIT;
+BEGIN;INSERT INTO public.products (category_id, code, barcode, name, description) VALUES ((SELECT public.categories.id FROM public.categories WHERE public.categories.name = 'Aceites'), 'MFR850', '7790272001005', 'Aceite de Girasol Natura 900 ml', 'Aceite vegetal refinado en botella PET, libre de gluten');COMMIT;
+BEGIN;INSERT INTO public.products (category_id, code, barcode, name, description) VALUES ((SELECT public.categories.id FROM public.categories WHERE public.categories.name = 'Aceites'), 'TJP193', '7790060234868', 'Aceite Mezcla Cocinero 900 ml', 'Aceite comestible mezcla para cocción diaria y frituras');COMMIT;
+BEGIN;INSERT INTO public.products (category_id, code, barcode, name, description) VALUES ((SELECT public.categories.id FROM public.categories WHERE public.categories.name = 'Condimentos'), 'WSC567', '7790072001014', 'Sal Fina Celusal Paquete 500 g', 'Sal fina corrediza yodada para mesa y cocina, sin TACC');COMMIT;
+BEGIN;INSERT INTO public.products (category_id, code, barcode, name, description) VALUES ((SELECT public.categories.id FROM public.categories WHERE public.categories.name = 'Conservas'), 'HNY218', '7790580221904', 'Puré de Tomate Arcor 520 g', 'Puré de tomate en envase tetra para salsas y tucos, sin TACC');COMMIT;
+BEGIN;INSERT INTO public.products (category_id, code, barcode, name, description) VALUES ((SELECT public.categories.id FROM public.categories WHERE public.categories.name = 'Lácteos y untables'), 'ZPL640', '7790742625304', 'Dulce de Leche Clásico La Serenísima 400 g', 'Dulce de leche tradicional en pote plástico, sin TACC');COMMIT;
+BEGIN;INSERT INTO public.products (category_id, code, barcode, name, description) VALUES ((SELECT public.categories.id FROM public.categories WHERE public.categories.name = 'Lácteos y untables'), 'RKD809', '7790742661333', 'Alimento Lácteo Bebible Cookies La Serenísima 900 ml', 'Bebida láctea fortificada con calcio y vitaminas A y D, sin TACC');COMMIT;
+BEGIN;INSERT INTO public.products (category_id, code, barcode, name, description) VALUES ((SELECT public.categories.id FROM public.categories WHERE public.categories.name = 'Bebidas'), 'GTV376', '7790895000430', 'Gaseosa Coca-Cola Sabor Original 1,5 L', 'Bebida sin alcohol gasificada sabor cola en botella descartable');COMMIT;
+BEGIN;INSERT INTO public.products (category_id, code, barcode, name, description) VALUES ((SELECT public.categories.id FROM public.categories WHERE public.categories.name = 'Endulzantes'), 'CJM412', '7792540260138', 'Azúcar Clásica Ledesma 1 kg', 'Azúcar común tipo A de caña en paquete de papel, sin TACC');COMMIT;
+BEGIN;INSERT INTO public.products (category_id, code, barcode, name, description) VALUES ((SELECT public.categories.id FROM public.categories WHERE public.categories.name = 'Arroz y legumbres'), 'PQX735', '7790070431417', 'Arroz Parboil Gallo Oro 1 kg', 'Arroz de grano largo parboil en bolsa que no se pasa ni se pega');COMMIT;
+BEGIN;INSERT INTO public.products (category_id, code, barcode, name, description) VALUES ((SELECT public.categories.id FROM public.categories WHERE public.categories.name = 'Harinas'), 'LBV284', '7792180004871', 'Harina de Trigo Pureza 0000 1 kg', 'Harina ultra refinada para masas finas, tartas y repostería');COMMIT;
+BEGIN;INSERT INTO public.products (category_id, code, barcode, name, description) VALUES ((SELECT public.categories.id FROM public.categories WHERE public.categories.name = 'Harinas'), 'NTR609', '7790580138721', 'Polenta Instantánea Presto Pronta 730 g', 'Harina de maíz precocida de cocción rápida, sin TACC');COMMIT;
+BEGIN;INSERT INTO public.products (category_id, code, barcode, name, description) VALUES ((SELECT public.categories.id FROM public.categories WHERE public.categories.name = 'Galletitas'), 'YFK951', '7790040932609', 'Galletitas Merengadas Tripack 279 g', 'Pack de tres paquetes de galletitas dulces rellenas con malvavisco');COMMIT;
+BEGIN;INSERT INTO public.products (category_id, code, barcode, name, description) VALUES ((SELECT public.categories.id FROM public.categories WHERE public.categories.name = 'Galletitas'), 'SLD318', '7790040003569', 'Galletitas Rex 75 g', 'Galletitas saladas crocantes tipo snack en paquete individual');COMMIT;
+BEGIN;INSERT INTO public.products (category_id, code, barcode, name, description) VALUES ((SELECT public.categories.id FROM public.categories WHERE public.categories.name = 'Lácteos y untables'), 'MWH846', '7790580509606', 'Mermelada de Frutilla Arcor 454 g', 'Mermelada tradicional en frasco de vidrio, libre de gluten');COMMIT;
+BEGIN;INSERT INTO public.products (category_id, code, barcode, name, description) VALUES ((SELECT public.categories.id FROM public.categories WHERE public.categories.name = 'Lácteos y untables'), 'XPC172', '7790580509507', 'Mermelada de Durazno Arcor 454 g', 'Mermelada dulce de durazno en frasco para desayuno y merienda');COMMIT;
+BEGIN;INSERT INTO public.products (category_id, code, barcode, name, description) VALUES ((SELECT public.categories.id FROM public.categories WHERE public.categories.name = 'Lácteos y untables'), 'FVN523', '7790580132248', 'Mermelada de Ciruela Light Arcor 390 g', 'Mermelada reducida en calorías en frasco de vidrio');COMMIT;
+BEGIN;INSERT INTO public.products (category_id, code, barcode, name, description) VALUES ((SELECT public.categories.id FROM public.categories WHERE public.categories.name = 'Aderezos'), 'JKR694', '7794000006072', 'Mayonesa Clásica Hellmann''s 475 g', 'Aderezo cremoso en envase doypack, sin TACC');COMMIT;
 ~~~
 
 En caso de un error el:
@@ -326,6 +326,7 @@ UPDATE public.products SET barcode = REPLACE(barcode, ' ', '');
 Quierys:
 
 ~~~sql
+-- Lista básica de productos
 SELECT
  c.name AS "Categoría",
  p.code AS "Código", 
@@ -347,7 +348,84 @@ WHERE
  c.active = TRUE 
 ORDER BY
  CONCAT(c.name, ' ', p.name);
--- Creación de usuario para cobrar o facturar:
+-- Creación de cajero
+-- Primero ejecutar `GenHash/bin/Release/net10.0/linux-x64/publish/GenHash 'caja@luislopez.com.ar' '¡Cobrador01!'` para obtener el valor a establecer en password_hash, luego copiarlo y pegarlo en el segundo VALUES:
 INSERT INTO public.users (username, password_hash, full_name) VALUES ('caja@luislopez.com.ar', 'AQAAAAIAAYagAAAAEJNBfmN2jV+B3TEkeRftLwdhVxee/z87oHcKQhRXJ1CyLm+1bmSOoyNtHdiU12Z99A==', 'Luis');
+-- Ver cajeros
 SELECT id AS "Identificador", username AS "Usuario", full_name AS "Nombre completo", created_at AS "Fecha creación" FROM public.users WHERE active = TRUE ORDER BY full_name;
+-- Ver el estado de una caja
+SELECT
+ id,
+ cash_register_id,
+ opened_by,
+ opened_at,
+ opening_amount,
+ status
+FROM
+ public.cash_sessions
+ORDER BY
+ id DESC
+LIMIT 5;
+-- Ver el Stock actual y la Existencia mínima de todos los productos
+SELECT
+ p.barcode AS "Código de barras",
+ p.name AS "Nombre",
+ p.stock AS "Stock actual",
+ p.min_stock AS "Existencia mínima" 
+FROM
+ public.products AS p 
+WHERE
+ p.active = TRUE 
+ORDER BY
+ CONCAT(p.category_id, p.name);
+-- Establecer stock a un producto, en el siguiente query, establecemos 5 unidades al pruducto 'Aceite Mezcla Cocinero'
+UPDATE public.products SET stock = 5 WHERE barcode = '7790070225023';
+-- Ver los precios de compra y los de venta de todos los productos
+SELECT
+ p.barcode AS "Código de barras",
+ p.name AS "Nombre",
+ p.purchase_price AS "Precio de compra",
+ p.sale_price AS "Precio de venta" 
+FROM
+ public.products AS p 
+WHERE
+ p.active = TRUE 
+ORDER BY
+ CONCAT(p.category_id, p.name);
+-- Estavlecer los precios de compra y venta de un productro, en este ejemplo, 'Fideos Lucchetti Tirabuzón 500 g'
+UPDATE public.products SET purchase_price = 525.45, sale_price = 950.64 WHERE barcode = '7790070336026';
+-- Lista de productos con
+-- Lista básica de productos que tengan precio de venta y stock
+SELECT
+ c.name AS "Categoría",
+ p.name AS "Nombre", 
+ p.barcode AS "Código de barras", 
+ p.unit AS "Unidad", 
+ p.purchase_price AS "Precio de compra", 
+ p.sale_price AS "Precio de venta", 
+ p.stock AS "Stock actual",
+ p.min_stock AS "Existencia mínima" 
+FROM
+ public.products AS p 
+INNER JOIN
+ public.categories AS c ON p.category_id = c.id 
+WHERE
+ p.active = TRUE AND
+ c.active = TRUE AND
+ p.sale_price > 0 AND
+ p.stock > 0 
+ORDER BY
+ CONCAT(c.name, ' ', p.name);
+-- Obtener configuración del emisor para ARCA: ambiente, CUIT, punto de venta, tipo de comprobante y estado activo.
+SELECT
+ id,
+ environment,
+ cuit,
+ point_of_sale,
+ invoice_type,
+ active
+FROM
+ public.arca_configuration 
+ORDER BY
+ id;
 ~~~
