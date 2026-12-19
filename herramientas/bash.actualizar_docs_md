@@ -4,7 +4,7 @@ forzar_actualizar=$(/usr/bin/echo -en "")
 if [[ ! -h /home/llopez/Documentos/markdown/html/comercioLu2 ]]
 then /usr/bin/ln --verbose --symbolic /home/llopez/Projects/aplicWebdotnet10/documentos /home/llopez/Documentos/markdown/html/comercioLu2
 fi
-/home/llopez/Scripts/bash.md2html ${forzar_actualizar}/home/llopez/Documentos/markdown/html/comercioLu2/index.md Índice\ General
+/home/llopez/Scripts/bash.md2html ${forzar_actualizar}/home/llopez/Documentos/markdown/html/comercioLu2/docs.md Índice\ General
 /home/llopez/Scripts/bash.md2html ${forzar_actualizar}/home/llopez/Documentos/markdown/html/comercioLu2/empleo/index.md Índice\ de\ empleo\ del\ sistema
 if [[ ! -f /var/www/html/comercioLu2/empleo/scanQRcodeComercioLu.jpg ]]
 then /usr/bin/su root --command="/usr/bin/cp --verbose /home/llopez/Projects/aplicWebdotnet10/documentos/empleo/scanQRcodeComercioLu.jpg /var/www/html/comercioLu2/empleo/"
@@ -30,6 +30,7 @@ fi
 /home/llopez/Scripts/bash.md2html ${forzar_actualizar}/home/llopez/Documentos/markdown/html/comercioLu2/desarrollo/registroVentas.md Registro\ de\ Ventas
 /home/llopez/Scripts/bash.md2html ${forzar_actualizar}/home/llopez/Documentos/markdown/html/comercioLu2/desarrollo/abritUnaCaja.md Procedimiento\ para\ abrir\ una\ caja
 /home/llopez/Scripts/bash.md2html ${forzar_actualizar}/home/llopez/Documentos/markdown/html/comercioLu2/desarrollo/GenHash.md GenHash
+/home/llopez/Scripts/bash.md2html ${forzar_actualizar}/home/llopez/Documentos/markdown/html/comercioLu2/desarrollo/pos.md Point\ Of\ Sale
 /home/llopez/Scripts/bash.md2html ${forzar_actualizar}/home/llopez/Documentos/markdown/html/comercioLu2/desarrollo/listaToDo.md Lista\ de\ Quehaceres
 exit 0
 if [[ -h /home/llopez/Documentos/markdown/html/comercioLu2 ]]; then /usr/bin/echo -en "/home/llopez/Documentos/markdown/html/comercioLu2 existe y es un enlase simbólico.\n"; fi
@@ -51,3 +52,5 @@ desarrollo/frontend.md
 desarrollo/abritUnaCaja.md
 desarrollo/GenHash.md
 desarrollo/registroVentas.md
+desarrollo/pos.md
+desarrollo/listaToDo.md

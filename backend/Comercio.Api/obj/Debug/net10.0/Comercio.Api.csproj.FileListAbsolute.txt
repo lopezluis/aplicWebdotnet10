@@ -42,8 +42,9 @@
 /home/llopez/Projects/aplicWebdotnet10/backend/Comercio.Api/obj/Debug/net10.0/compressed/0tlygmrg21-{0}-5v6szfake2-5v6szfake2.gz
 /home/llopez/Projects/aplicWebdotnet10/backend/Comercio.Api/obj/Debug/net10.0/compressed/q6kkzjdolr-{0}-6wy7un3wbo-6wy7un3wbo.gz
 /home/llopez/Projects/aplicWebdotnet10/backend/Comercio.Api/obj/Debug/net10.0/compressed/dg8pktpszb-{0}-edqfsv1jvd-edqfsv1jvd.gz
+/home/llopez/Projects/aplicWebdotnet10/backend/Comercio.Api/obj/Debug/net10.0/compressed/uti6u8i6pj-{0}-igf0sfkx3a-igf0sfkx3a.gz
 /home/llopez/Projects/aplicWebdotnet10/backend/Comercio.Api/obj/Debug/net10.0/compressed/reyrj5k5d5-{0}-wq9n4yqn1s-wq9n4yqn1s.gz
-/home/llopez/Projects/aplicWebdotnet10/backend/Comercio.Api/obj/Debug/net10.0/compressed/sqaw6sa6a5-{0}-w1jmy54qzl-w1jmy54qzl.gz
+/home/llopez/Projects/aplicWebdotnet10/backend/Comercio.Api/obj/Debug/net10.0/compressed/sqaw6sa6a5-{0}-21ziywifmn-21ziywifmn.gz
 /home/llopez/Projects/aplicWebdotnet10/backend/Comercio.Api/obj/Debug/net10.0/staticwebassets.build.json
 /home/llopez/Projects/aplicWebdotnet10/backend/Comercio.Api/obj/Debug/net10.0/staticwebassets.build.json.cache
 /home/llopez/Projects/aplicWebdotnet10/backend/Comercio.Api/obj/Debug/net10.0/staticwebassets.development.json
@@ -55,4 +56,3 @@
 /home/llopez/Projects/aplicWebdotnet10/backend/Comercio.Api/obj/Debug/net10.0/Comercio.Api.pdb
 /home/llopez/Projects/aplicWebdotnet10/backend/Comercio.Api/obj/Debug/net10.0/Comercio.Api.genruntimeconfig.cache
 /home/llopez/Projects/aplicWebdotnet10/backend/Comercio.Api/obj/Debug/net10.0/ref/Comercio.Api.dll
-/home/llopez/Projects/aplicWebdotnet10/backend/Comercio.Api/obj/Debug/net10.0/compressed/uti6u8i6pj-{0}-5unwqyr8v8-5unwqyr8v8.gz

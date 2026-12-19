@@ -677,6 +677,11 @@ productSearchForm.addEventListener(
 
 addPaymentButton.addEventListener("click", addPaymentRow);
 
+cancelSaleButton.addEventListener(
+    "click",
+    cancelSale
+);
+
 confirmSaleButton.addEventListener(
     "click",
     confirmSale
@@ -1229,13 +1234,42 @@ function updatePaymentSummary()
 
     if (changeAmount > 0)
     {
-        salePaymentMessage.textContent =
-        `Vuelto: ${currencyFormatter.format(changeAmount)}`;
+        showMessage(
+            salePaymentMessage,
+            `Vuelto: ${currencyFormatter.format(changeAmount)}`
+        );
     }
     else
     {
-        salePaymentMessage.textContent = "";
+        showMessage(salePaymentMessage, "");
     }
+}
+
+// --------------------------------------------------
+// finally en la función confirmSale
+// no modifica el mensaje de error
+// --------------------------------------------------
+
+function salePendingAmountValue()
+{
+    const paymentInputs = salePayments.querySelectorAll(
+        'input[name="paymentAmount"]'
+    );
+
+    let paidAmount = 0;
+
+    paymentInputs.forEach(input => {
+
+        const amount = Number(input.value);
+
+        if (Number.isFinite(amount) && amount > 0) {
+            paidAmount += amount;
+        }
+    });
+
+    return roundAmount(
+        Math.max(0, currentSaleTotal - paidAmount)
+    );
 }
 
 // --------------------------------------------------
@@ -1391,7 +1425,9 @@ async function confirmSale()
 
     } finally {
 
-        updatePaymentSummary();
+        confirmSaleButton.disabled =
+        saleItems.length === 0 ||
+        salePendingAmountValue() > 0;
     }
 }
 
@@ -1421,6 +1457,45 @@ function resetSaleForm()
     renderSaleItems();
 
     addPaymentRow();
+}
+
+// --------------------------------------------------
+// Cancelar venta actual
+// --------------------------------------------------
+
+function cancelSale()
+{
+    if (saleItems.length === 0) {
+        showMessage(
+            salePaymentMessage,
+            "No hay una venta para cancelar."
+        );
+
+        productBarcode.focus();
+
+        return;
+    }
+
+    const confirmed = window.confirm(
+        "¿Estás seguro de que deseas cancelar la venta actual?"
+    );
+
+    if (!confirmed) {
+        productBarcode.focus();
+        return;
+    }
+
+    resetSaleForm();
+
+    // Incorporar nuevamente un medio de pago vacío.
+    addPaymentRow();
+
+    // Limpiar mensajes anteriores.
+    showMessage(salePaymentMessage, "");
+    showMessage(productSearchMessage, "");
+
+    // Devolver el foco al código de barras.
+    productBarcode.focus();
 }
 
 initialize();

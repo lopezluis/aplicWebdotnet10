@@ -14,4 +14,5 @@ Documentación correspondiente al desarrollo des sistema administrador del "Merc
 * [Registro de Ventas](registroVentas.html "Registro de Ventas")
 * [GenHash](GenHash.html "GenHash")
 * [Procedimiento para abrir una caja](abritUnaCaja.html "Procedimiento para abrir una caja")
+* [Point of Sale](pos.html "Point of Sale")
 * [Lista To Do](listaToDo.html "Lista To Do")

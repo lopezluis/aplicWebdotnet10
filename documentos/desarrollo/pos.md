@@ -1525,3 +1525,78 @@ El mensaje «La caja se abrió correctamente. Ya podés comenzar a registrar ven
 Importante: esta función también se ejecuta cuando se consulta una sesión de caja que ya estaba abierta al cargar la página. Eso es conveniente: si se recarga el POS, tampoco deberían recuperarse productos o pagos de una venta que no llegó a confirmarse.
 
 Una vez aplicado el cambio, probá cerrar la caja, abrirla nuevamente y verificar que el punto de venta comience vacío.
+
+## Error javascript en ""
+
+¿Es correcto que la siguiente instrucción, genere error 401 (Unauthorized) en pos.js cuando ningún usuario está autenticado y pos.html muestra el diálogo "Iniciar sesión"?
+
+~~~js
+    const response = await fetch(
+        ${API_BASE_URL}/auth/me,
+        {
+            method: "GET",
+            credentials: "include",
+            headers: {
+                "Accept": "application/json"
+            }
+        }
+    );
+~~~
+
+Sí. Es correcto y es el comportamiento esperado que GET /api/auth/me devuelva HTTP 401 Unauthorized cuando ningún usuario está autenticado.
+
+La respuesta 401 no significa que exista un error en la aplicación: indica que el servidor no encontró una sesión válida en la cookie comercio_session.
+
+El flujo debería funcionar así:
+
+1. pos.js ejecuta fetch() para consultar /auth/me.
+2. El navegador envía la cookie, si existe, debido a credentials: "include".
+3. Si no hay una sesión válida, el backend responde 401.
+4. pos.js interpreta ese resultado y muestra el diálogo Iniciar sesión.
+5. Si el usuario inicia sesión correctamente, se vuelve a consultar /auth/me y se muestra la interfaz del punto de venta.
+
+Importante: conviene tratar el 401 como una situación normal, no como una excepción inesperada.
+
+Por ejemplo:
+
+~~~js
+async function checkAuthentication() {
+    try {
+        const response = await fetch(
+            `${API_BASE_URL}/auth/me`,
+            {
+                method: "GET",
+                credentials: "include",
+                headers: {
+                    "Accept": "application/json"
+                }
+            }
+        );
+
+        if (response.status === 401) {
+            showLoginDialog();
+            return false;
+        }
+
+        if (!response.ok) {
+            throw new Error(
+                `Error al verificar autenticación: HTTP ${response.status}`
+            );
+        }
+
+        const user = await response.json();
+
+        showAuthenticatedInterface(user);
+
+        return true;
+
+    } catch (error) {
+        console.error(error);
+        return false;
+    }
+}
+~~~
+
+Los nombres showLoginDialog() y showAuthenticatedInterface() representan las funciones de tu interfaz; deben coincidir con las que ya tengas implementadas.
+
+En conclusión: un 401 cuando no hay usuario autenticado es correcto. Lo que hay que evitar es que ese resultado genere un mensaje de error técnico innecesario en la consola o en la interfaz del usuario.

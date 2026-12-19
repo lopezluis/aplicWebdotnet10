@@ -22,21 +22,28 @@ public static class SaleCalculator
             );
         }
 
-        decimal grossSubtotal = RoundMoney(
+        // Precio de venta sin IVA.
+
+        decimal netAmount = RoundMoney(
             quantity * product.SalePrice
         );
 
         decimal vatRate = product.VatRate;
 
-        decimal netAmount = RoundMoney(
-            grossSubtotal / (1m + vatRate / 100m)
-        );
+        // Calcular IVA solamente para productos gravados.
 
-        decimal vatAmount = RoundMoney(
-            netAmount * vatRate / 100m
-        );
+        decimal vatAmount = 0m;
 
-        decimal total = netAmount + vatAmount;
+        if (product.VatCategory == "TAXED")
+        {
+            vatAmount = RoundMoney(
+                netAmount * vatRate / 100m
+            );
+        }
+
+        decimal total = RoundMoney(
+            netAmount + vatAmount
+        );
 
         return new SaleItem
         {
@@ -48,7 +55,7 @@ public static class SaleCalculator
 
             DiscountAmount = 0m,
 
-            GrossSubtotal = grossSubtotal,
+            GrossSubtotal = total,
 
             Subtotal = netAmount,
 

@@ -428,4 +428,53 @@ FROM
  public.arca_configuration 
 ORDER BY
  id;
+-- Listado de ventas
+SELECT
+ s.customer_name AS "Nombre cliente",
+ s.issue_date AS "Día de venta",
+ s.status AS "Estado",
+ s.arca_status AS "Estado ARCA",
+ s.subtotal AS "Subtotal",
+ s.vat_total AS "Total impuestos",
+ s.total AS "Total",
+ s.created_at AS "Generado el",
+ s.change_amount AS "Cantidad vuelto",
+ i.quantity AS "Cantidad",
+ i.unit_price AS "Precio unitario",
+ i.subtotal AS "Subtotal",
+ i.description AS "Producto",
+ i.net_amount AS "Cantidad neta",
+ i.vat_amount AS "Cantidad impuestos",
+ i.total AS "Total",
+ p.payment_method AS "Método de pago",
+ p.amount AS "Cantidad",
+ p.received_amount AS "Cantidad recibida" 
+FROM
+ public.sales AS s 
+INNER JOIN
+ public.sale_items AS i ON i.sale_id = s.id 
+INNER JOIN
+ public.sale_payments AS p ON p.sale_id = s.id 
+ORDER BY
+ s.created_at ASC;
+-- No hay registros en la tabla arca.configuration, por lo tanto no se pueden confirmar ventas en el POS
+SELECT
+ id,
+ environment,
+ cuit,
+ point_of_sale,
+ invoice_type,
+ active
+FROM
+ public.arca_configuration 
+WHERE
+ active = TRUE 
+ORDER BY
+ point_of_sale ASC;
+-- Insertar un registro de configuración de ARCA para poder confirmar ventas
+INSERT INTO public.arca_configuration (environment, cuit, point_of_sale, invoice_type) VALUES ('HOMOLOGATION', '20216044208', 1, 1);
+-- Insertar otro para Factura B
+INSERT INTO public.arca_configuration (environment, cuit, point_of_sale, invoice_type) VALUES ('HOMOLOGATION', '20111111112', 1, 6);
+-- Comprobar emisión de factura B
+SELECT * FROM public.arca_configuration WHERE active = TRUE AND invoice_type = 6;
 ~~~
