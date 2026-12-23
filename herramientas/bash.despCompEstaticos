@@ -1,0 +1,23 @@
+#!/usr/bin/bash
+compararArchivos ()
+{
+/usr/bin/cmp ${1} ${2}
+if [[ "${?}" = "0" ]]
+then /usr/bin/echo -en "${1} y ${2} son iguales\n"
+else /usr/bin/su root --command="/usr/bin/cp --verbose ${1} ${2}"
+fi
+}
+if [[ ! -d /var/www/html/comercioLu2/components ]]
+then /usr/bin/su root --command="/usr/bin/mkdir --verbose /var/www/html/comercioLu2/components"
+fi
+if [[ ! -d /var/www/html/comercioLu2/components/comercio-header ]]
+then /usr/bin/su root --command="/usr/bin/mkdir --verbose /var/www/html/comercioLu2/components/comercio-header"
+fi
+compararArchivos /home/llopez/Projects/aplicWebdotnet10/backend/Comercio.Api/wwwroot/components/comercio-header/comercio-header.js /var/www/html/comercioLu2/components/comercio-header/comercio-header.js
+compararArchivos /home/llopez/Projects/aplicWebdotnet10/backend/Comercio.Api/wwwroot/css/pos.css /var/www/html/comercioLu2/css/pos.css;
+compararArchivos /home/llopez/Projects/aplicWebdotnet10/backend/Comercio.Api/wwwroot/css/site.css /var/www/html/comercioLu2/css/site.css;
+compararArchivos /home/llopez/Projects/aplicWebdotnet10/backend/Comercio.Api/wwwroot/js/pos.js /var/www/html/comercioLu2/js/pos.js;
+compararArchivos /home/llopez/Projects/aplicWebdotnet10/backend/Comercio.Api/wwwroot/js/products.js /var/www/html/comercioLu2/js/products.js;
+compararArchivos /home/llopez/Projects/aplicWebdotnet10/backend/Comercio.Api/wwwroot/index.html /var/www/html/comercioLu2/index.html;
+compararArchivos /home/llopez/Projects/aplicWebdotnet10/backend/Comercio.Api/wwwroot/pos.html /var/www/html/comercioLu2/pos.html;
+exit 0

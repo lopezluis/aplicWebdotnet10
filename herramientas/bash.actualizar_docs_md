@@ -17,6 +17,7 @@ fi
 if [[ ! -f /var/www/html/comercioLu2/empleo/pos.png ]]
 then /usr/bin/su root --command="/usr/bin/cp --verbose /home/llopez/Projects/aplicWebdotnet10/documentos/empleo/pos.png /var/www/html/comercioLu2/empleo/"
 fi
+/home/llopez/Scripts/bash.md2html ${forzar_actualizar}/home/llopez/Documentos/markdown/html/comercioLu2/empleo/mercadoMariaLuz.md Mercado\ María\ Luz
 /home/llopez/Scripts/bash.md2html ${forzar_actualizar}/home/llopez/Documentos/markdown/html/comercioLu2/desarrollo/index.md Índice\ desarrollo
 /home/llopez/Scripts/bash.md2html ${forzar_actualizar}/home/llopez/Documentos/markdown/html/comercioLu2/desarrollo/database.md Base\ de\ datos
 /home/llopez/Scripts/bash.md2html ${forzar_actualizar}/home/llopez/Documentos/markdown/html/comercioLu2/desarrollo/aplicacionWebNETcore10MercadoMaríaLuz.md Aplicación\ Web\ \.NET\ Core\ 10\.0\ \"Mercado María Luz\"
@@ -31,14 +32,16 @@ fi
 /home/llopez/Scripts/bash.md2html ${forzar_actualizar}/home/llopez/Documentos/markdown/html/comercioLu2/desarrollo/abritUnaCaja.md Procedimiento\ para\ abrir\ una\ caja
 /home/llopez/Scripts/bash.md2html ${forzar_actualizar}/home/llopez/Documentos/markdown/html/comercioLu2/desarrollo/GenHash.md GenHash
 /home/llopez/Scripts/bash.md2html ${forzar_actualizar}/home/llopez/Documentos/markdown/html/comercioLu2/desarrollo/pos.md Point\ Of\ Sale
+/home/llopez/Scripts/bash.md2html ${forzar_actualizar}/home/llopez/Documentos/markdown/html/comercioLu2/desarrollo/crecimientoBarraMenu.md Crecimiento\ barra\ de\ menu
 /home/llopez/Scripts/bash.md2html ${forzar_actualizar}/home/llopez/Documentos/markdown/html/comercioLu2/desarrollo/listaToDo.md Lista\ de\ Quehaceres
 exit 0
 if [[ -h /home/llopez/Documentos/markdown/html/comercioLu2 ]]; then /usr/bin/echo -en "/home/llopez/Documentos/markdown/html/comercioLu2 existe y es un enlase simbólico.\n"; fi
 /usr/bin/find . -depth -type f | /usr/bin/grep -E "\.md$" | /usr/bin/sed 's|^\./documentos/||' | /usr/bin/sort
-index.md
+docs.md
 empleo/index.md
 empleo/errorHttp409.md
 empleo/aperturaCaja.md
+empleo/mercadoMariaLuz.md
 desarrollo/index.md
 desarrollo/aplicacionWebNETcore10MercadoMaríaLuz.md
 desarrollo/backend.md
@@ -53,4 +56,5 @@ desarrollo/abritUnaCaja.md
 desarrollo/GenHash.md
 desarrollo/registroVentas.md
 desarrollo/pos.md
+desarrollo/crecimientoBarraMenu.md
 desarrollo/listaToDo.md

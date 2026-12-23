@@ -9,300 +9,357 @@
     <title>Mercado María Luz - Productos</title>
 
     <link rel="stylesheet" href="https://www.luislopez.com.ar/comercioLu2/css/site.css">
-    <script src="https://www.luislopez.com.ar/comercioLu2/js/products.js" defer></script>
 </head>
 
 <body>
 
-    <header class="main-header">
-        <div class="container">
-            <h1>Mercado María Luz</h1>
-            <span class="header-subtitle">Gestión comercial</span>
-        </div>
-    </header>
+    <comercio-header></comercio-header>
 
-    <main class="container">
+    <template id="productsTemplate">
 
-        <section class="page-heading">
-            <div>
-                <h2>Productos</h2>
-                <p>Consulta, búsqueda y administración de productos.</p>
-            </div>
+        <main class="container">
 
-            <button type="button" id="newProductButton">
-                Nuevo producto
-            </button>
-        </section>
+            <section class="page-heading">
+                <div>
+                    <h2>Productos</h2>
+                    <p>Consulta, búsqueda y administración de productos.</p>
+                </div>
 
-        <!-- Formulario de alta y modificación -->
+                <button type="button" id="newProductButton">
+                    Nuevo producto
+                </button>
+            </section>
 
-        <section id="productFormPanel"
-                 class="products-panel form-panel"
-                 hidden>
+            <!-- Formulario de alta y modificación -->
 
-            <h3 id="formTitle">Nuevo producto</h3>
+            <section id="productFormPanel"
+                    class="products-panel form-panel"
+                    hidden>
 
-            <form id="productForm">
+                <h3 id="formTitle">Nuevo producto</h3>
 
-                <div class="form-grid">
+                <form id="productForm">
 
-                    <div class="form-field">
-                        <label for="categoryId">Categoría</label>
+                    <div class="form-grid">
 
-                        <select id="categoryId" name="categoryId">
-                            <option value="">Sin categoría</option>
+                        <div class="form-field">
+                            <label for="categoryId">Categoría</label>
+
+                            <select id="categoryId" name="categoryId">
+                                <option value="">Sin categoría</option>
+                            </select>
+                        </div>
+
+                        <div class="form-field">
+                            <label for="code">Código</label>
+
+                            <input
+                                type="text"
+                                id="code"
+                                name="code"
+                                maxlength="40">
+                        </div>
+
+                        <div class="form-field">
+                            <label for="barcode">Código de barras</label>
+
+                            <input
+                                type="text"
+                                id="barcode"
+                                name="barcode"
+                                maxlength="50">
+                        </div>
+
+                        <div class="form-field">
+                            <label for="name">Nombre *</label>
+
+                            <input
+                                type="text"
+                                id="name"
+                                name="name"
+                                maxlength="150"
+                                required>
+                        </div>
+
+                        <div class="form-field form-field-wide">
+                            <label for="description">Descripción</label>
+
+                            <textarea
+                                id="description"
+                                name="description"
+                                maxlength="300"
+                                rows="2"></textarea>
+                        </div>
+
+                        <div class="form-field">
+                            <label for="unit">Unidad *</label>
+
+                            <input
+                                type="text"
+                                id="unit"
+                                name="unit"
+                                maxlength="20"
+                                value="unidad"
+                                required>
+                        </div>
+
+                        <div class="form-field">
+                            <label for="purchasePrice">Precio de compra</label>
+
+                            <input
+                                type="number"
+                                id="purchasePrice"
+                                name="purchasePrice"
+                                min="0"
+                                max="9999999999.9999"
+                                step="0.0001"
+                                value="0"
+                                required>
+                        </div>
+
+                        <div class="form-field">
+                            <label for="salePrice">Precio de venta</label>
+
+                            <input
+                                type="number"
+                                id="salePrice"
+                                name="salePrice"
+                                min="0"
+                                max="9999999999.9999"
+                                step="0.0001"
+                                value="0"
+                                required>
+                        </div>
+
+                        <div class="form-field">
+                            <label for="minStock">Existencia mínima</label>
+
+                            <input
+                                type="number"
+                                id="minStock"
+                                name="minStock"
+                                min="0"
+                                max="99999999999.999"
+                                step="0.001"
+                                value="0"
+                                required>
+                        </div>
+
+                        <div class="form-field">
+                            <label for="vatRate">Tasa de IVA</label>
+
+                            <select id="vatRate" name="vatRate">
+                                <option value="0">0 %</option>
+                                <option value="2.5">2,5 %</option>
+                                <option value="5">5 %</option>
+                                <option value="10.5">10,5 %</option>
+                                <option value="21" selected>21 %</option>
+                                <option value="27">27 %</option>
+                            </select>
+                        </div>
+
+                        <div class="form-field">
+                            <label for="vatCategory">Categoría de IVA</label>
+
+                            <select id="vatCategory" name="vatCategory">
+                                <option value="TAXED">Gravado</option>
+                                <option value="EXEMPT">Exento</option>
+                                <option value="NOT_TAXED">No gravado</option>
+                            </select>
+                        </div>
+
+                    </div>
+
+                    <p class="form-note">
+                        Los campos marcados con * son obligatorios.
+                        La existencia actual se administra por separado.
+                    </p>
+
+                    <div id="formMessage"
+                        class="status-message"
+                        role="alert"
+                        aria-live="polite">
+                    </div>
+
+                    <div class="form-actions">
+
+                        <button type="submit" id="saveProductButton">
+                            Guardar
+                        </button>
+
+                        <button type="button"
+                                id="cancelFormButton"
+                                class="secondary-button">
+                            Cancelar
+                        </button>
+
+                    </div>
+
+                </form>
+            </section>
+
+            <!-- Listado de productos -->
+
+            <section class="products-panel">
+
+                <div class="search-toolbar">
+
+                    <div class="search-field">
+                        <label for="searchInput">
+                            Buscar productos
+                        </label>
+
+                        <input
+                            type="search"
+                            id="searchInput"
+                            placeholder="Código, código de barras o nombre..."
+                            autocomplete="off">
+                    </div>
+
+                    <div class="page-size-field">
+                        <label for="pageSize">Productos por página</label>
+
+                        <select id="pageSize">
+                            <option value="10">10</option>
+                            <option value="20" selected>20</option>
+                            <option value="50">50</option>
+                            <option value="100">100</option>
                         </select>
                     </div>
 
-                    <div class="form-field">
-                        <label for="code">Código</label>
+                </div>
 
-                        <input
-                            type="text"
-                            id="code"
-                            name="code"
-                            maxlength="40">
-                    </div>
+                <div id="statusMessage"
+                    class="status-message"
+                    role="status"
+                    aria-live="polite">
+                </div>
 
-                    <div class="form-field">
-                        <label for="barcode">Código de barras</label>
+                <div class="table-container">
 
-                        <input
-                            type="text"
-                            id="barcode"
-                            name="barcode"
-                            maxlength="50">
-                    </div>
+                    <table class="products-table">
 
-                    <div class="form-field">
-                        <label for="name">Nombre *</label>
+                        <thead>
+                            <tr>
+                                <th>
+                                    <div class="th-content">Código <button type="button"class="sort-button" data-sort="code" aria-label="Ordenar por código">↕</button></div>
+                                </th>
+                                <th>
+                                    <div class="th-content">Descripción <button type="button" class="sort-button" data-sort="name" aria-label="Ordenar por descripción">↕</button></div>
+                                </th>
+                                <th>
+                                    <div class="th-content">Código de barras <button type="button" class="sort-button" data-sort="barcode" aria-label="Ordenar por código de barras">↕</button></div>
+                                </th>
+                                <th class="numeric">
+                                    <div class="th-content">Precio venta <button type="button" class="sort-button" data-sort="salePrice" aria-label="Ordenar por precio de venta">↕</button></div>
+                                </th>
+                                <th class="numeric">
+                                    <div class="th-content">Existencia <button type="button" class="sort-button" data-sort="stock" aria-label="Ordenar por existencia">↕</button></div>
+                                </th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
 
-                        <input
-                            type="text"
-                            id="name"
-                            name="name"
-                            maxlength="150"
-                            required>
-                    </div>
+                        <tbody id="productsTableBody"></tbody>
 
-                    <div class="form-field form-field-wide">
-                        <label for="description">Descripción</label>
+                    </table>
 
-                        <textarea
-                            id="description"
-                            name="description"
-                            maxlength="300"
-                            rows="2"></textarea>
-                    </div>
+                </div>
 
-                    <div class="form-field">
-                        <label for="unit">Unidad *</label>
+                <div class="pagination">
 
-                        <input
-                            type="text"
-                            id="unit"
-                            name="unit"
-                            maxlength="20"
-                            value="unidad"
-                            required>
-                    </div>
+                    <div id="paginationInfo" class="pagination-info"></div>
 
-                    <div class="form-field">
-                        <label for="purchasePrice">Precio de compra</label>
+                    <div class="pagination-controls">
 
-                        <input
-                            type="number"
-                            id="purchasePrice"
-                            name="purchasePrice"
-                            min="0"
-                            max="9999999999.9999"
-                            step="0.0001"
-                            value="0"
-                            required>
-                    </div>
+                        <button type="button"
+                                id="previousPage"
+                                disabled>
+                            Anterior
+                        </button>
 
-                    <div class="form-field">
-                        <label for="salePrice">Precio de venta</label>
+                        <span id="currentPage">Página 1</span>
 
-                        <input
-                            type="number"
-                            id="salePrice"
-                            name="salePrice"
-                            min="0"
-                            max="9999999999.9999"
-                            step="0.0001"
-                            value="0"
-                            required>
-                    </div>
+                        <button type="button"
+                                id="nextPage"
+                                disabled>
+                            Siguiente
+                        </button>
 
-                    <div class="form-field">
-                        <label for="minStock">Existencia mínima</label>
-
-                        <input
-                            type="number"
-                            id="minStock"
-                            name="minStock"
-                            min="0"
-                            max="99999999999.999"
-                            step="0.001"
-                            value="0"
-                            required>
-                    </div>
-
-                    <div class="form-field">
-                        <label for="vatRate">Tasa de IVA</label>
-
-                        <select id="vatRate" name="vatRate">
-                            <option value="0">0 %</option>
-                            <option value="2.5">2,5 %</option>
-                            <option value="5">5 %</option>
-                            <option value="10.5">10,5 %</option>
-                            <option value="21" selected>21 %</option>
-                            <option value="27">27 %</option>
-                        </select>
-                    </div>
-
-                    <div class="form-field">
-                        <label for="vatCategory">Categoría de IVA</label>
-
-                        <select id="vatCategory" name="vatCategory">
-                            <option value="TAXED">Gravado</option>
-                            <option value="EXEMPT">Exento</option>
-                            <option value="NOT_TAXED">No gravado</option>
-                        </select>
                     </div>
 
                 </div>
 
-                <p class="form-note">
-                    Los campos marcados con * son obligatorios.
-                    La existencia actual se administra por separado.
-                </p>
+            </section>
 
-                <div id="formMessage"
-                     class="status-message"
-                     role="alert"
-                     aria-live="polite">
-                </div>
+        </main>
 
-                <div class="form-actions">
-
-                    <button type="submit" id="saveProductButton">
-                        Guardar
-                    </button>
-
-                    <button type="button"
-                            id="cancelFormButton"
-                            class="secondary-button">
-                        Cancelar
-                    </button>
-
-                </div>
-
-            </form>
-        </section>
-
-        <!-- Listado de productos -->
-
-        <section class="products-panel">
-
-            <div class="search-toolbar">
-
-                <div class="search-field">
-                    <label for="searchInput">
-                        Buscar productos
-                    </label>
-
-                    <input
-                        type="search"
-                        id="searchInput"
-                        placeholder="Código, código de barras o nombre..."
-                        autocomplete="off">
-                </div>
-
-                <div class="page-size-field">
-                    <label for="pageSize">Productos por página</label>
-
-                    <select id="pageSize">
-                        <option value="10">10</option>
-                        <option value="20" selected>20</option>
-                        <option value="50">50</option>
-                        <option value="100">100</option>
-                    </select>
-                </div>
-
-            </div>
-
-            <div id="statusMessage"
-                 class="status-message"
-                 role="status"
-                 aria-live="polite">
-            </div>
-
-            <div class="table-container">
-
-                <table class="products-table">
-
-                    <thead>
-                        <tr>
-                            <th>
-                                <div class="th-content">Código <button type="button"class="sort-button" data-sort="code" aria-label="Ordenar por código">↕</button></div>
-                            </th>
-                            <th>
-                                <div class="th-content">Descripción <button type="button" class="sort-button" data-sort="name" aria-label="Ordenar por descripción">↕</button></div>
-                            </th>
-                            <th>
-                                <div class="th-content">Código de barras <button type="button" class="sort-button" data-sort="barcode" aria-label="Ordenar por código de barras">↕</button></div>
-                            </th>
-                            <th class="numeric">
-                                <div class="th-content">Precio venta <button type="button" class="sort-button" data-sort="salePrice" aria-label="Ordenar por precio de venta">↕</button></div>
-                            </th>
-                            <th class="numeric">
-                                <div class="th-content">Existencia <button type="button" class="sort-button" data-sort="stock" aria-label="Ordenar por existencia">↕</button></div>
-                            </th>
-                            <th>Acciones</th>
-                        </tr>
-                    </thead>
-
-                    <tbody id="productsTableBody"></tbody>
-
-                </table>
-
-            </div>
-
-            <div class="pagination">
-
-                <div id="paginationInfo" class="pagination-info"></div>
-
-                <div class="pagination-controls">
-
-                    <button type="button"
-                            id="previousPage"
-                            disabled>
-                        Anterior
-                    </button>
-
-                    <span id="currentPage">Página 1</span>
-
-                    <button type="button"
-                            id="nextPage"
-                            disabled>
-                        Siguiente
-                    </button>
-
-                </div>
-
-            </div>
-
-        </section>
-
-    </main>
+    </template>
 
     <footer class="main-footer">
         <div class="container">
             Sistema de gestión comercial
         </div>
     </footer>
+
+    <script>
+
+        let productsScriptLoaded = false;
+
+        document.addEventListener(
+            "comercio-auth-change",
+            event => {
+
+                const authenticated =
+                    event.detail.authenticated;
+
+                const template =
+                    document.getElementById("productsTemplate");
+
+                const existingMain =
+                    document.querySelector("main.container");
+
+                if (!authenticated) {
+
+                    if (existingMain) {
+                        existingMain.remove();
+                    }
+
+                    return;
+                }
+
+                if (existingMain) {
+                    return;
+                }
+
+                const content =
+                    template.content.cloneNode(true);
+
+                document.body.insertBefore(
+                    content,
+                    document.querySelector(".main-footer")
+                );
+
+                if (!productsScriptLoaded) {
+
+                    productsScriptLoaded = true;
+
+                    const script = document.createElement("script");
+
+                    script.src = new URL(
+                        "js/products.js",
+                        document.baseURI
+                    ).href;
+
+                    document.body.appendChild(script);
+                }
+            }
+        );
+
+    </script>
+
+    <script type="module" src="components/comercio-header/comercio-header.js">
+    </script>
 
 </body>
 </html>

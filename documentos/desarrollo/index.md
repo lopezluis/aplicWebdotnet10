@@ -15,4 +15,5 @@ Documentación correspondiente al desarrollo des sistema administrador del "Merc
 * [GenHash](GenHash.html "GenHash")
 * [Procedimiento para abrir una caja](abritUnaCaja.html "Procedimiento para abrir una caja")
 * [Point of Sale](pos.html "Point of Sale")
+* [Crecimiento barra de menu](crecimientoBarraMenu.html "Crecimiento barra de menu")
 * [Lista To Do](listaToDo.html "Lista To Do")
