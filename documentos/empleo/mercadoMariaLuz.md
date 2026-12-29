@@ -1,5 +1,7 @@
 # Gestión comercial
 
+<img src="README.png" alt="GitHub special files and paths" style="width: 100%;"/>
+
 Este software está dividido em módilos, todos intuitivos y fáciles. Si se aplica una generalidad, se aplica en todo el sistema, no existe en la totalidad del mismo, que se pueda intuir un procedimiento que en otro módulo se trate de manera distinta.
 
 ## Módulos
