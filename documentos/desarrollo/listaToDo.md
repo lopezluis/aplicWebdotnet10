@@ -12,13 +12,15 @@ Quehaceres de desarrollo realizados, en ejecución y pendientes:
 * En el módulo ABM de Productos, el cuadro de texto "Código", no debe ser obligatorio. Si el usuario no lo ingresa, entonces de debe autogenerar. Quitar el asterisco "Código *", para que queda solo "Código".
 * Subir Proyecto a GIT.
 * Geneción del módulo de facturación.
+* Agregado login/logout generales.
 
 ## En ejecución
 
-* Corregir que el cajero pueda cerrar sesión en medio de una venta.
+* Corregir que el cajero pueda cerrar sesión luego de una venta.
 
 ## Pendientes
 
+* Crear 10 íconos para "Gestión Comercial.", "Assembly.", "Punteros a memoria en ANSI C.", "Pong.", "Vuelto.", "Proyecto Final Node Js.", "Pre-entrega del curso de Node.JS.", "Proyecto Final FrontEnd JS.". "Ejercicios." y "Perfil Overview.".
 * Agregar menu hamburguesa para ir a otros módulos del proyecto.
 * Agregar icono derecho a la barra de herramientas para conocer si hay sesión iniciada.
 * Agregar cuadro de texto provio al icono de sesión para búsquedas en ayuda.

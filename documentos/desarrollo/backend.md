@@ -2877,20 +2877,19 @@ public async Task<IActionResult> GetAll(
 
 Mantenemos el nombre GetAll para no modificar innecesariamente el resto del controlador. La ruta continúa siendo GET /api/products.
 
-## 9. Compilar y probar
+## 9. Compilar, ejecutar y probar
 
-Desde la raíz del proyecto:
-
-~~~bash
-dotnet clean Comercio.sln
-dotnet build Comercio.sln
-~~~
-
-Si compila correctamente, iniciá el servidor:
+Desde el directorio raíz de la solución:
 
 ~~~bash
-dotnet run --project backend/Comercio.Api --urls http://localhost:5080
+cd /home/llopez/Projects/aplicWebdotnet10/
+dotnet clean backend/Comercio.Api/Comercio.Api.csproj
+dotnet restore backend/Comercio.Api/Comercio.Api.csproj
+dotnet build backend/Comercio.Api/Comercio.Api.csproj
+dotnet run --project backend/Comercio.Api/Comercio.Api.csproj
 ~~~
+
+Abrí el navegador "Google Chrome", en la dirección "https://www.luislopez.com.ar/comercioLu/index.html" indicada por Kestrel.
 
 Probá las siguientes consultas desde otra terminal.
 

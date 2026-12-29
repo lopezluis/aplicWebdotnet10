@@ -1,6 +1,18 @@
+# Gestión comercial
+
+Este software está dividido em módilos, todos intuitivos y fáciles. Si se aplica una generalidad, se aplica en todo el sistema, no existe en la totalidad del mismo, que se pueda intuir un procedimiento que en otro módulo se trate de manera distinta.
+
+## Módulos
+
+* POS.
+* ABM de Productos.
+* ABM de Proveedores.
+* ABM de Clientes.
+* Listado de Productos en falta.
+
 # Caja
 
-El procedimiento para que el cajero pueda cobrar a clientes es el siguiente:
+Este módulo se denimina POS, a debido a sus siglas en inglés "Point Of Sale". El procedimiento para que el cajero pueda cobrar a clientes es el siguiente:
 
 1. Iniciar sesión.
 2. Abrir caja.
@@ -15,9 +27,11 @@ Para mayor información cliquear [aquí](https://www.luislopez.com.ar/comercioLu
 
 Las formas de pago que tiene el cliente para abonar su compra son la siguientes:
 
-* Efectivo
-* Tarjeta de débito
-* Tarjeta de crédito
-* Transferenia
-* Mercado Pago
-* Dolar estadounidense
+* Efectivo, acreditación instantánea, en comercio físico, Pago Fácil y Rapipago.
+* Tarjeta de débito, acreditación instantánea, Visa Débito, Mastercard Débito, Cabal Débito y Maestro.
+* Tarjeta de crédito, hasta 24 cuotas, según banco.
+* Transferenia, pago directo desde cuenta bancaria habilitada.
+* Mercado Pago, dinero en cuenta, acreditación instantánea, saldo disponible en billetera, que se puede cargar por transferencia, cuentas vinculadas o efectivo.
+* Mercado Crédito, financiación 100% online sin costos de mantenimiento, sujeta a aprobación/disponibilidad.
+* Dolar estadounidense, solo en comercio físico.
+* Cualquier combinación de medios.
